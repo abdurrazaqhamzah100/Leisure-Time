@@ -1,0 +1,2561 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Day of Ta'if — يوم الطائف</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --gold: #c9a84c;
+        --gold2: #f0d080;
+        --deep: #0a0608;
+        --sand: #e8d5a3;
+        --blood: #8b1a1a;
+        --text: #f5ead8;
+        --muted: #a89070;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--deep);
+        color: var(--text);
+        font-family: "Crimson Pro", serif;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      #cursor {
+        position: fixed;
+        width: 14px;
+        height: 14px;
+        background: var(--gold);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s;
+        mix-blend-mode: screen;
+      }
+      #cursor-ring {
+        position: fixed;
+        width: 42px;
+        height: 42px;
+        border: 1.5px solid rgba(201, 168, 76, 0.5);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: all 0.15s ease;
+        mix-blend-mode: screen;
+      }
+
+      #bg-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      #particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* ══ GUIDE ══ */
+      #guide-wrap {
+        position: fixed;
+        bottom: 0;
+        right: 20px;
+        z-index: 8000;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        pointer-events: none;
+      }
+      #guide-canvas {
+        width: 160px;
+        height: 220px;
+        filter: drop-shadow(0 0 18px rgba(201, 168, 76, 0.4));
+        transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      #guide-canvas.bounce {
+        animation: gBounce 0.5s ease;
+      }
+      @keyframes gBounce {
+        0% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-20px);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      #speech-bubble {
+        position: relative;
+        background: linear-gradient(135deg, #fffde0, #fff8c0);
+        color: #2d1a00;
+        font-family: "Nunito", sans-serif;
+        font-size: clamp(0.82rem, 1.3vw, 0.98rem);
+        font-weight: 700;
+        line-height: 1.6;
+        padding: 13px 17px;
+        border-radius: 20px 20px 4px 20px;
+        max-width: 255px;
+        min-width: 170px;
+        box-shadow:
+          0 8px 32px rgba(0, 0, 0, 0.45),
+          0 0 0 2px rgba(201, 168, 76, 0.4);
+        margin-bottom: 8px;
+        pointer-events: none;
+        transform-origin: bottom right;
+        transition:
+          opacity 0.4s,
+          transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        border: 2px solid rgba(201, 168, 76, 0.5);
+      }
+      #speech-bubble::after {
+        content: "";
+        position: absolute;
+        bottom: -14px;
+        right: 24px;
+        border: 8px solid transparent;
+        border-top-color: #fffde0;
+      }
+      #speech-bubble.hidden {
+        opacity: 0;
+        transform: scale(0.7);
+      }
+
+      /* ══ NAV ══ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 1.2rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(
+          to bottom,
+          rgba(10, 6, 8, 0.92),
+          transparent
+        );
+        backdrop-filter: blur(12px);
+      }
+      .nav-logo {
+        font-family: "Amiri", serif;
+        font-size: 1.5rem;
+        color: var(--gold);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+      .nav-links a {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 0.6rem;
+        letter-spacing: 0.2em;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      .nav-links a:hover {
+        color: var(--gold);
+      }
+
+      /* ══ HERO ══ */
+      #hero {
+        position: relative;
+        z-index: 2;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+      }
+      #hero-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 3;
+      }
+      .arabic-title {
+        font-family: "Amiri", serif;
+        font-size: clamp(3rem, 8vw, 7rem);
+        color: var(--gold);
+        line-height: 1.1;
+        text-shadow: 0 0 60px rgba(201, 168, 76, 0.6);
+        opacity: 0;
+        animation: fadeDown 1.5s ease forwards 0.5s;
+      }
+      .english-title {
+        font-family: "Cinzel Decorative", serif;
+        font-size: clamp(1.2rem, 3.5vw, 2.8rem);
+        color: var(--sand);
+        letter-spacing: 0.25em;
+        opacity: 0;
+        animation: fadeDown 1.5s ease forwards 1s;
+        margin-top: 0.5rem;
+      }
+      .hero-sub {
+        font-size: clamp(1rem, 2vw, 1.4rem);
+        color: var(--muted);
+        font-style: italic;
+        margin-top: 1.5rem;
+        opacity: 0;
+        animation: fadeDown 1.5s ease forwards 1.5s;
+      }
+      .scroll-ind {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        opacity: 0;
+        animation: fadeUp 1s ease forwards 2.5s;
+      }
+      .scroll-ind span {
+        font-family: "Nunito", sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.25em;
+        color: var(--muted);
+      }
+      .scroll-line {
+        width: 1px;
+        height: 60px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        animation: sPulse 2s ease-in-out infinite;
+      }
+
+      /* ══ SECTIONS ══ */
+      section {
+        position: relative;
+        z-index: 2;
+        padding: 8rem 2rem;
+      }
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+
+      .chapter-label {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.4em;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+        opacity: 0;
+        transform: translateX(-20px);
+        transition: all 0.8s ease;
+      }
+      .chapter-label.vis {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .chapter-title {
+        font-family: "Cinzel Decorative", serif;
+        font-size: clamp(1.8rem, 5vw, 3.2rem);
+        color: var(--sand);
+        line-height: 1.2;
+        margin-bottom: 2rem;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.8s ease 0.2s;
+      }
+      .chapter-title.vis {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .chapter-arabic {
+        font-family: "Amiri", serif;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        color: var(--gold);
+        text-align: right;
+        direction: rtl;
+        margin-bottom: 2.5rem;
+        opacity: 0;
+        transform: translateX(20px);
+        transition: all 0.8s ease 0.4s;
+        line-height: 1.8;
+      }
+      .chapter-arabic.vis {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .body-text {
+        font-size: clamp(1rem, 1.8vw, 1.22rem);
+        line-height: 1.9;
+        color: var(--text);
+        opacity: 0;
+        transform: translateY(15px);
+        transition: all 0.8s ease 0.3s;
+      }
+      .body-text.vis {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .body-text p {
+        margin-bottom: 1.5rem;
+      }
+      .body-text em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .body-text strong {
+        color: var(--sand);
+      }
+
+      .gold-div {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin: 3rem 0;
+      }
+      .gold-div::before,
+      .gold-div::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          rgba(201, 168, 76, 0.5),
+          transparent
+        );
+      }
+      .gold-div span {
+        color: var(--gold);
+        font-size: 1.2rem;
+      }
+
+      /* ══ KIDS TEXT ══ */
+      .kids-box {
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+        line-height: 1.85;
+        color: #ffe8a0;
+        background: rgba(201, 168, 76, 0.08);
+        border-radius: 16px;
+        padding: 1.4rem 1.8rem;
+        margin: 2rem 0;
+        border-left: 4px solid var(--gold);
+        position: relative;
+        opacity: 0;
+        transform: translateY(15px);
+        transition: all 0.8s ease 0.5s;
+      }
+      .kids-box.vis {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .kids-box::before {
+        content: "🌟";
+        position: absolute;
+        top: -14px;
+        left: 16px;
+        font-size: 1.4rem;
+      }
+      .kids-label {
+        font-family: "Nunito", sans-serif;
+        font-weight: 900;
+        font-size: 0.68rem;
+        letter-spacing: 0.25em;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+        display: block;
+      }
+
+      /* ══ GUIDE BANNER ══ */
+      .guide-banner {
+        display: flex;
+        align-items: flex-end;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.8s ease;
+      }
+      .guide-banner.vis {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .gbc {
+        width: 100px;
+        height: 138px;
+        flex-shrink: 0;
+        filter: drop-shadow(0 0 12px rgba(201, 168, 76, 0.3));
+      }
+      .gbt {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 248, 200, 0.1),
+          rgba(255, 248, 200, 0.04)
+        );
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        border-radius: 20px 20px 20px 4px;
+        padding: 1rem 1.4rem;
+        font-family: "Nunito", sans-serif;
+        font-weight: 800;
+        font-size: clamp(0.88rem, 1.5vw, 1.05rem);
+        color: #ffe8a0;
+        line-height: 1.7;
+        position: relative;
+      }
+      .gbt::before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: -10px;
+        border: 6px solid transparent;
+        border-right-color: rgba(201, 168, 76, 0.3);
+      }
+
+      /* ══ CHARACTER SECTION ══ */
+      #character-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+      }
+      #character-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+      .char-content {
+        position: relative;
+        z-index: 3;
+        max-width: 480px;
+        padding: 3rem 2.5rem;
+        margin-left: 5%;
+        background: linear-gradient(
+          135deg,
+          rgba(10, 6, 8, 0.9),
+          rgba(10, 6, 8, 0.6)
+        );
+        border-left: 2px solid var(--gold);
+        backdrop-filter: blur(8px);
+      }
+
+      /* ══ DUA ══ */
+      #dua-section {
+        background: linear-gradient(
+          135deg,
+          rgba(10, 6, 8, 0.95),
+          rgba(26, 42, 74, 0.3)
+        );
+        position: relative;
+        overflow: hidden;
+      }
+      #dua-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(201, 168, 76, 0.05) 0%,
+          transparent 70%
+        );
+      }
+      .dua-box {
+        background: linear-gradient(
+          135deg,
+          rgba(201, 168, 76, 0.08),
+          rgba(201, 168, 76, 0.02)
+        );
+        border: 1px solid rgba(201, 168, 76, 0.3);
+        border-radius: 4px;
+        padding: 3rem 3.5rem;
+        text-align: center;
+        position: relative;
+        opacity: 0;
+        transform: scale(0.95);
+        transition: all 1s ease;
+      }
+      .dua-box.vis {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .dua-box::before,
+      .dua-box::after {
+        content: "❋";
+        position: absolute;
+        font-size: 2rem;
+        color: rgba(201, 168, 76, 0.4);
+      }
+      .dua-box::before {
+        top: 1rem;
+        left: 1.5rem;
+      }
+      .dua-box::after {
+        bottom: 1rem;
+        right: 1.5rem;
+      }
+      .dua-arabic {
+        font-family: "Amiri", serif;
+        font-size: clamp(1.3rem, 2.5vw, 1.85rem);
+        color: var(--gold);
+        direction: rtl;
+        line-height: 2.2;
+        margin-bottom: 2rem;
+        text-shadow: 0 0 30px rgba(201, 168, 76, 0.3);
+      }
+      .dua-english {
+        font-size: clamp(0.92rem, 1.6vw, 1.12rem);
+        color: var(--sand);
+        font-style: italic;
+        line-height: 2;
+        border-top: 1px solid rgba(201, 168, 76, 0.2);
+        padding-top: 2rem;
+      }
+
+      /* ══ TIMELINE ══ */
+      .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        position: relative;
+        margin-top: 3rem;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 20px;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+      .tl-item {
+        display: flex;
+        gap: 2rem;
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: all 0.8s ease;
+        padding-left: 1rem;
+      }
+      .tl-item.vis {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .tl-dot {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        background: rgba(201, 168, 76, 0.1);
+        z-index: 1;
+      }
+      .tl-body h3 {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 0.9rem;
+        color: var(--gold);
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.1em;
+      }
+      .tl-body p {
+        font-size: 1.05rem;
+        color: var(--text);
+        line-height: 1.8;
+      }
+
+      /* ══ QUOTE ══ */
+      .p-quote {
+        font-family: "Amiri", serif;
+        font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+        color: var(--gold);
+        text-align: center;
+        line-height: 2;
+        padding: 3rem;
+        border-top: 1px solid rgba(201, 168, 76, 0.2);
+        border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+        margin: 3rem 0;
+        position: relative;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 1s ease;
+        font-style: italic;
+      }
+      .p-quote.vis {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .p-quote::before {
+        content: '"';
+        font-size: 8rem;
+        color: rgba(201, 168, 76, 0.1);
+        position: absolute;
+        top: -2rem;
+        left: 1rem;
+        font-family: Georgia, serif;
+        line-height: 1;
+      }
+
+      /* ══ LESSONS ══ */
+      .lessons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+      .lesson-card {
+        background: linear-gradient(
+          135deg,
+          rgba(201, 168, 76, 0.06),
+          rgba(201, 168, 76, 0.02)
+        );
+        border: 1px solid rgba(201, 168, 76, 0.15);
+        padding: 2rem;
+        border-radius: 8px;
+        transition: all 0.4s ease;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      .lesson-card.vis {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .lesson-card:hover {
+        background: linear-gradient(
+          135deg,
+          rgba(201, 168, 76, 0.12),
+          rgba(201, 168, 76, 0.04)
+        );
+        border-color: rgba(201, 168, 76, 0.4);
+        transform: translateY(-6px) !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      }
+      .lesson-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+      .lesson-card h3 {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 0.88rem;
+        color: var(--gold);
+        margin-bottom: 0.75rem;
+        letter-spacing: 0.1em;
+      }
+      .lesson-card p {
+        font-size: 1rem;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      /* ══ STATS ══ */
+      .stat-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3rem;
+        justify-content: center;
+        margin: 4rem 0;
+      }
+      .stat-item {
+        text-align: center;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.8s ease;
+      }
+      .stat-item.vis {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .stat-num {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 3rem;
+        color: var(--gold);
+        display: block;
+      }
+      .stat-label {
+        font-size: 0.8rem;
+        letter-spacing: 0.3em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+
+      /* ══ CLOSING ══ */
+      #closing {
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .closing-arabic {
+        font-family: "Amiri", serif;
+        font-size: clamp(2rem, 5vw, 4rem);
+        color: var(--gold);
+        text-shadow: 0 0 80px rgba(201, 168, 76, 0.5);
+        animation: glowPulse 3s ease-in-out infinite;
+        margin-bottom: 1rem;
+      }
+      .closing-sub {
+        font-size: 1.2rem;
+        color: var(--muted);
+        font-style: italic;
+      }
+      .glow-sep {
+        width: 100%;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin: 4rem 0;
+        box-shadow: 0 0 20px rgba(201, 168, 76, 0.3);
+      }
+
+      /* ══ WELCOME ══ */
+      #welcome-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9000;
+        background: radial-gradient(ellipse at center, #0d1a0d, #0a0608);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      #welcome-overlay.gone {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(1.04);
+      }
+      #welcome-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .wlc-inner {
+        position: relative;
+        z-index: 2;
+      }
+      .wlc-title {
+        font-family: "Nunito", sans-serif;
+        font-weight: 900;
+        font-size: clamp(1.5rem, 5vw, 3rem);
+        color: #ffe080;
+        text-shadow: 0 0 40px rgba(255, 224, 128, 0.6);
+        margin-bottom: 0.5rem;
+      }
+      .wlc-sub {
+        font-family: "Nunito", sans-serif;
+        font-size: clamp(1rem, 2.5vw, 1.4rem);
+        color: #c9a84c;
+        margin-bottom: 2rem;
+      }
+      .wlc-btn {
+        font-family: "Nunito", sans-serif;
+        font-weight: 900;
+        font-size: 1.1rem;
+        background: linear-gradient(135deg, #c9a84c, #f0d080);
+        color: #2d1a00;
+        border: none;
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        cursor: pointer;
+        pointer-events: all;
+        box-shadow: 0 8px 30px rgba(201, 168, 76, 0.5);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        letter-spacing: 0.05em;
+      }
+      .wlc-btn:hover {
+        transform: scale(1.05) translateY(-3px);
+        box-shadow: 0 12px 40px rgba(201, 168, 76, 0.7);
+      }
+
+      /* ══ KEYFRAMES ══ */
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes sPulse {
+        0%,
+        100% {
+          opacity: 0.3;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @keyframes glowPulse {
+        0%,
+        100% {
+          text-shadow: 0 0 40px rgba(201, 168, 76, 0.3);
+        }
+        50% {
+          text-shadow: 0 0 80px rgba(201, 168, 76, 0.7);
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .char-content {
+          margin: 0;
+          padding: 2rem 1.5rem;
+          max-width: 100%;
+        }
+        .dua-box {
+          padding: 2rem 1.2rem;
+        }
+        section {
+          padding: 5rem 1.2rem;
+        }
+        #guide-canvas {
+          width: 120px;
+          height: 165px;
+        }
+        #speech-bubble {
+          max-width: 200px;
+          font-size: 0.78rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- WELCOME -->
+    <div id="welcome-overlay">
+      <canvas id="welcome-canvas"></canvas>
+      <div class="wlc-inner">
+        <canvas
+          id="welcome-guide"
+          width="180"
+          height="250"
+          style="
+            display: block;
+            margin: 0 auto 1.5rem;
+            filter: drop-shadow(0 0 20px rgba(201, 168, 76, 0.4));
+          "
+        ></canvas>
+        <div class="wlc-title">✨ As-salamu Alaykum, Little Friend! ✨</div>
+        <div class="wlc-sub">
+          I'm Nuri — your guide! 🌟 We're going on a story adventure today!
+        </div>
+        <button class="wlc-btn" onclick="startJourney()">
+          🚀 Let's Go Together!
+        </button>
+      </div>
+    </div>
+
+    <div id="cursor"></div>
+    <div id="cursor-ring"></div>
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="particles"></canvas>
+
+    <!-- FLOATING GUIDE -->
+    <div id="guide-wrap">
+      <div id="speech-bubble" class="hidden">
+        <span id="bubble-text">Hi! Scroll down with me! 🌟</span>
+      </div>
+      <canvas id="guide-canvas" width="160" height="220"></canvas>
+    </div>
+
+    <nav>
+      <div class="nav-logo">طائف</div>
+      <div class="nav-links">
+        <a href="#bg-sec">Background</a>
+        <a href="#rej-sec">Rejection</a>
+        <a href="#character-section">The Walk</a>
+        <a href="#dua-section">The Dua</a>
+        <a href="#lessons">Lessons</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-content">
+        <div class="arabic-title">يوم الطائف</div>
+        <div class="english-title">The Day of Ta'if</div>
+        <div class="hero-sub">
+          The Day He Wept — and Allah Sent the Mountains
+        </div>
+      </div>
+      <div class="scroll-ind">
+        <span>✨ Scroll with Nuri ✨</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- BACKGROUND -->
+    <section id="bg-sec">
+      <div class="container">
+        <div class="guide-banner">
+          <canvas class="gbc" data-expr="happy"></canvas>
+          <div class="gbt">
+            🌟 Hello friends! Welcome to Chapter 1! Did you know the Prophet
+            Muhammad ﷺ had a very hard day once? Let me tell you all about it!
+            Hold my hand and let's go! 🤝
+          </div>
+        </div>
+        <div class="chapter-label">Chapter I</div>
+        <div class="chapter-title">The Year of Grief — عام الحزن</div>
+        <div class="gold-div"><span>✦</span></div>
+        <div class="body-text">
+          <p>
+            It was the <em>10th year of Prophethood</em> — a year Islam called
+            <em>Aam al-Huzn</em> — the Year of Grief. Within days of each other,
+            the Prophet ﷺ lost the two people who had shielded him from the
+            world: his beloved wife <strong>Khadijah رضي الله عنها</strong>, and
+            his uncle <strong>Abu Talib</strong>.
+          </p>
+          <p>
+            With Abu Talib gone, the Quraysh intensified their persecution. The
+            Prophet ﷺ needed support — not for himself, but for the mission
+            Allah had entrusted to him. He turned his eyes toward
+            <strong>Ta'if</strong> — a city of the Thaqif tribe.
+          </p>
+          <p>
+            He made the journey <em>on foot</em>. Seventy-five miles through
+            desert heat. Accompanied only by Zayd ibn Harithah رضي الله عنه —
+            his freed slave, his companion, his son in all but blood.
+          </p>
+        </div>
+        <div class="kids-box">
+          <span class="kids-label">🎒 For Little Friends (KG1)</span>
+          Imagine walking soooo far — farther than from your house to grandma's!
+          🚶 The Prophet ﷺ walked 75 whole miles in the hot, hot sun 🌞 to find
+          people who would listen to Allah's message. He was SO brave! 💪 Can
+          you walk like him? Let's pretend! 🚶‍♂️🚶‍♂️
+        </div>
+        <div class="stat-row">
+          <div class="stat-item">
+            <span class="stat-num">75</span
+            ><span class="stat-label">Miles on Foot</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">10</span
+            ><span class="stat-label">Years of Prophethood</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">1</span
+            ><span class="stat-label">Companion by His Side</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REJECTION -->
+    <section id="rej-sec">
+      <div class="container">
+        <div class="guide-banner">
+          <canvas class="gbc" data-expr="sad"></canvas>
+          <div class="gbt">
+            😢 Oh no... this part makes Nuri feel sad. The people were not very
+            nice. But watch how the Prophet ﷺ stayed calm and kind even when
+            people were mean. That's what makes him SO special! 💛
+          </div>
+        </div>
+        <div class="chapter-label">Chapter II</div>
+        <div class="chapter-title">The Three Chiefs — Three Closed Doors</div>
+        <div class="chapter-arabic">
+          وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ
+        </div>
+        <div class="body-text">
+          <p>
+            He approached the three chiefs of Thaqif with the message of Allah.
+            He spoke with sincerity. He offered them the greatest gift any human
+            being could offer another. And they rejected him with cruelty that
+            hardened hearts still remember with shame.
+          </p>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot">①</div>
+            <div class="tl-body">
+              <h3>The First Chief</h3>
+              <p>
+                <em>"If Allah truly sent you, I will tear down the Ka'bah."</em>
+                — Mockery disguised as theology.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">②</div>
+            <div class="tl-body">
+              <h3>The Second Chief</h3>
+              <p>
+                <em>"Could Allah find no one better than you to send?"</em> —
+                Contempt dressed as a question.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">③</div>
+            <div class="tl-body">
+              <h3>The Third Chief</h3>
+              <p>
+                <em>"I swear I will never speak to you."</em> — A closed door
+                sealed with pride.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot">🪨</div>
+            <div class="tl-body">
+              <h3>The Streets Run Red</h3>
+              <p>
+                The chiefs set children upon him. They pelted him with stones
+                until his feet bled. Zayd رضي الله عنه shielded him with his own
+                body, taking blows to his own head. The Prophet ﷺ walked through
+                their gauntlet for miles.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="kids-box">
+          <span class="kids-label">🎒 For Little Friends (KG1)</span>
+          Have you ever been left out or called a mean name? 😔 That's how the
+          Prophet ﷺ felt — but EVEN WORSE! Bad people threw ROCKS at him! Ouch!
+          🪨 But he didn't get angry 😤 — he kept walking and asked Allah for
+          help. 🤲 That's called PATIENCE — and it's a SUPERPOWER! ⚡
+        </div>
+      </div>
+    </section>
+
+    <!-- WALK — 3D SCENE -->
+    <section id="character-section">
+      <canvas id="character-canvas"></canvas>
+      <div class="char-content">
+        <div class="guide-banner" style="margin-bottom: 1.5rem">
+          <canvas
+            class="gbc"
+            data-expr="amazed"
+            style="width: 70px; height: 96px"
+          ></canvas>
+          <div class="gbt" style="font-size: 0.88rem">
+            🍇 Someone was kind! A man named Addas brought yummy grapes to the
+            tired Prophet ﷺ! Always be kind like Addas! 💛
+          </div>
+        </div>
+        <div class="chapter-label" style="opacity: 1; transform: none">
+          Chapter III
+        </div>
+        <h2
+          class="chapter-title"
+          style="
+            opacity: 1;
+            transform: none;
+            font-size: clamp(1.4rem, 3vw, 2.2rem);
+          "
+        >
+          A Garden, A Servant, and Grace
+        </h2>
+        <div class="body-text" style="opacity: 1; transform: none">
+          <p>
+            Exhausted and bleeding, he sheltered in a vineyard. Utbah and
+            Shaybah ibn Rabi'ah sent their Christian servant
+            <strong>Addas</strong> with grapes.
+          </p>
+          <p>
+            When the Prophet ﷺ said <em>Bismillah</em>, Addas stopped. A chain
+            of light connected across centuries. Addas wept and kissed the
+            Prophet's ﷺ head, hands, and feet — the only kindness that city gave
+            him that day.
+          </p>
+        </div>
+        <div class="kids-box" style="opacity: 1; transform: none">
+          <span class="kids-label">🎒 For Little Friends (KG1)</span>
+          🍇 When you're really tired and hurting, and someone brings you
+          something yummy — that feels AMAZING right? Addas said "Bismillah"
+          with the Prophet ﷺ! Always say Bismillah before you eat! 🌟
+        </div>
+      </div>
+    </section>
+
+    <!-- ANGEL -->
+    <section id="angel-sec">
+      <div class="container">
+        <div class="guide-banner">
+          <canvas class="gbc" data-expr="amazed"></canvas>
+          <div class="gbt">
+            😲 WOW WOW WOW! An ANGEL came from the sky!!! Allah was watching
+            over the Prophet ﷺ THE WHOLE TIME! Allah ALWAYS watches over people
+            He loves! And He loves YOU too! 👼✨
+          </div>
+        </div>
+        <div class="chapter-label">Chapter IV</div>
+        <div class="chapter-title">The Angel of the Mountains</div>
+        <div class="gold-div"><span>❋</span></div>
+        <div class="body-text">
+          <p>
+            Jibreel عليه السلام descended. With him came the
+            <em>Angel of the Mountains</em> — a being of immense power, assigned
+            to move the very earth. The Angel said:
+            <em
+              >"O Muhammad, if you wish, I can bring the two mountains together
+              upon them."</em
+            >
+          </p>
+        </div>
+        <div class="p-quote">
+          "No. Rather, I hope that Allah will bring forth from their descendants
+          people who will worship Allah alone and associate nothing with Him."
+        </div>
+        <div class="body-text">
+          <p>
+            Bleeding, rejected, grieving — he chose
+            <strong>mercy over vengeance</strong>. He looked past his enemies to
+            their unborn children. This is <em>Rahmatan lil-'Alameen</em> — a
+            mercy to all the worlds.
+          </p>
+        </div>
+        <div class="kids-box">
+          <span class="kids-label">🎒 For Little Friends (KG1)</span>
+          🌋 Imagine having the power to make TWO BIG MOUNTAINS crash together!
+          BOOM! 💥 But the Prophet ﷺ said NO! He said: "Maybe their children
+          will love Allah one day!" 💛 That is called FORGIVENESS — and it is
+          the GREATEST superpower EVER! 🦸‍♂️✨
+        </div>
+      </div>
+    </section>
+
+    <!-- DUA -->
+    <section id="dua-section">
+      <div class="container">
+        <div class="guide-banner">
+          <canvas class="gbc" data-expr="praying"></canvas>
+          <div class="gbt">
+            🤲 Shhh... this is a very special moment. The Prophet ﷺ talked to
+            Allah from his heart. This is called DU'A — and YOU can do it too!
+            Anytime you feel sad or scared, just close your eyes and talk to
+            Allah! 💛
+          </div>
+        </div>
+        <div
+          class="chapter-label"
+          style="text-align: center; transform: none; opacity: 1"
+        >
+          Chapter V
+        </div>
+        <div class="chapter-title" style="text-align: center">
+          The Prayer — اللهم إليك أشكو
+        </div>
+        <div class="gold-div"><span>🤲</span></div>
+        <div class="dua-box">
+          <div class="dua-arabic">
+            اللَّهُمَّ إِلَيْكَ أَشْكُو ضَعْفَ قُوَّتِي<br />وَقِلَّةَ حِيلَتِي
+            وَهَوَانِي عَلَى النَّاسِ<br />يَا أَرْحَمَ الرَّاحِمِينَ<br />أَنْتَ
+            رَبُّ الْمُسْتَضْعَفِينَ وَأَنْتَ رَبِّي<br />إِلَى مَنْ
+            تَكِلُنِي؟<br />إِنْ لَمْ يَكُنْ بِكَ عَلَيَّ غَضَبٌ فَلَا
+            أُبَالِي<br />أَعُوذُ بِنُورِ وَجْهِكَ الَّذِي أَشْرَقَتْ لَهُ
+            الظُّلُمَاتُ<br />لَكَ الْعُتْبَى حَتَّى تَرْضَى<br />وَلَا حَوْلَ
+            وَلَا قُوَّةَ إِلَّا بِكَ
+          </div>
+          <div class="dua-english">
+            "O Allah, to You I complain of my weakness and my humiliation before
+            people.<br />O Most Merciful — You are my Lord. To whom will You
+            entrust me?<br />If You are not angry with me, I do not care —<br />I
+            seek refuge in the light of Your Face by which all darkness is
+            illuminated.<br />Yours is the right to reproach until You are
+            pleased,<br />and there is no power or might except with You."
+          </div>
+        </div>
+        <div class="kids-box" style="margin-top: 2.5rem">
+          <span class="kids-label">🎒 For Little Friends (KG1)</span>
+          🗣️ The Prophet ﷺ talked to Allah and said: "Ya Allah, I am tired and
+          weak. But as long as YOU are happy with me — I don't care about
+          anything else!" 💛 Can YOU say that too? Say it now:
+          <strong style="color: #ffe080">"Ya Allah, I trust YOU!"</strong> 🌈
+          That's the SECRET of being SUPER STRONG!
+        </div>
+      </div>
+    </section>
+
+    <!-- LESSONS -->
+    <section id="lessons">
+      <div class="container">
+        <div class="guide-banner">
+          <canvas class="gbc" data-expr="excited"></canvas>
+          <div class="gbt">
+            🎉 YAY! We're almost finished! Let's count ALL the amazing things we
+            learned! Each one is like a SUPERPOWER you can use EVERY DAY! Are
+            you ready? Let's GO! 🦸‍♂️⭐
+          </div>
+        </div>
+        <div class="chapter-label">Chapter VI</div>
+        <div class="chapter-title">What Ta'if Teaches Us</div>
+        <div class="gold-div"><span>✦</span></div>
+        <div class="lessons-grid">
+          <div class="lesson-card">
+            <div class="lesson-icon">🤲</div>
+            <h3>Tawakkul</h3>
+            <p>
+              He had no one — only Allah. And Allah was MORE than enough. Always
+              trust Allah! 💛
+            </p>
+          </div>
+          <div class="lesson-card">
+            <div class="lesson-icon">⚔️</div>
+            <h3>Sabr (Patience)</h3>
+            <p>
+              He bore pain without breaking. When things are hard — breathe and
+              be patient like him!
+            </p>
+          </div>
+          <div class="lesson-card">
+            <div class="lesson-icon">❤️</div>
+            <h3>Rahma (Kindness)</h3>
+            <p>
+              He refused to hurt those who hurt him. Choose kindness — it's the
+              strongest choice!
+            </p>
+          </div>
+          <div class="lesson-card">
+            <div class="lesson-icon">🌅</div>
+            <h3>Hope</h3>
+            <p>
+              He saw a bright future in total darkness. Never give up! Better
+              days always come with Allah!
+            </p>
+          </div>
+          <div class="lesson-card">
+            <div class="lesson-icon">🕊️</div>
+            <h3>Surrender to Allah</h3>
+            <p>
+              He trusted Allah's plan completely. Allah's plan is ALWAYS the
+              best plan!
+            </p>
+          </div>
+          <div class="lesson-card">
+            <div class="lesson-icon">🌙</div>
+            <h3>Forgiveness Wins</h3>
+            <p>
+              Ta'if later became Muslim! The people who hurt him returned in
+              faith. Forgiveness changes EVERYTHING!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section id="closing">
+      <div class="container" style="text-align: center">
+        <div
+          class="guide-banner"
+          style="
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+          "
+        >
+          <canvas
+            class="gbc"
+            data-expr="wave"
+            style="width: 120px; height: 165px"
+          ></canvas>
+          <div
+            class="gbt"
+            style="border-radius: 20px; max-width: 500px; margin-top: 1rem"
+          >
+            🌟 YOU DID IT, SUPERSTAR! 🎊 You finished the whole story of Ta'if!
+            Remember: whenever YOU feel sad or alone — remember the Prophet ﷺ
+            felt that way too. And Allah was ALWAYS with him. Allah is ALWAYS
+            with YOU! 💛 As-salamu Alaykum! 👋
+          </div>
+        </div>
+        <div class="closing-arabic" style="margin-top: 3rem">
+          صلى الله عليه وسلم
+        </div>
+        <div class="closing-sub">
+          May the peace and blessings of Allah be upon him — forever and always
+        </div>
+        <div class="glow-sep" style="max-width: 400px; margin: 2rem auto"></div>
+        <p
+          style="
+            color: var(--muted);
+            font-style: italic;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 2;
+          "
+        >
+          The road to Ta'if was walked in blood. The prayer that rose from it
+          has echoed across fourteen centuries. He walked that road first — so
+          we would know the way.
+        </p>
+      </div>
+    </section>
+
+    <script>
+      // ══════════════════════════════════════
+      //  ANIME CHARACTER DRAWING ENGINE
+      // ══════════════════════════════════════
+      function drawNuri(ctx, W, H, expr, t) {
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+
+        const cx = W / 2;
+        const bob = expr === "praying" ? 0 : Math.sin(t * 0.06) * 3.5;
+        const ey = H * 0.36 + bob; // eye center Y
+        const headCY = H * 0.32 + bob;
+        const headRX = W * 0.26,
+          headRY = H * 0.2;
+
+        // ── ambient glow
+        const ag = ctx.createRadialGradient(
+          cx,
+          H * 0.5,
+          0,
+          cx,
+          H * 0.5,
+          W * 0.6,
+        );
+        ag.addColorStop(0, "rgba(201,168,76,0.13)");
+        ag.addColorStop(1, "rgba(201,168,76,0)");
+        ctx.fillStyle = ag;
+        ctx.beginPath();
+        ctx.ellipse(cx, H * 0.5, W * 0.6, H * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // ── BODY (green Islamic robe)
+        const bodyTop = headCY + headRY * 1.0;
+        const bodyH = H * 0.42;
+        ctx.beginPath();
+        ctx.moveTo(cx - W * 0.2, bodyTop);
+        ctx.bezierCurveTo(
+          cx - W * 0.26,
+          bodyTop + bodyH * 0.4,
+          cx - W * 0.28,
+          bodyTop + bodyH * 0.8,
+          cx - W * 0.22,
+          bodyTop + bodyH,
+        );
+        ctx.lineTo(cx + W * 0.22, bodyTop + bodyH);
+        ctx.bezierCurveTo(
+          cx + W * 0.28,
+          bodyTop + bodyH * 0.8,
+          cx + W * 0.26,
+          bodyTop + bodyH * 0.4,
+          cx + W * 0.2,
+          bodyTop,
+        );
+        ctx.closePath();
+        const bg2 = ctx.createLinearGradient(
+          cx - W * 0.28,
+          bodyTop,
+          cx + W * 0.28,
+          bodyTop + bodyH,
+        );
+        bg2.addColorStop(0, "#27603a");
+        bg2.addColorStop(0.5, "#1d4d2d");
+        bg2.addColorStop(1, "#122e1a");
+        ctx.fillStyle = bg2;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(100,200,120,0.2)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // robe center line
+        ctx.beginPath();
+        ctx.moveTo(cx, bodyTop);
+        ctx.lineTo(cx, bodyTop + bodyH * 0.5);
+        ctx.strokeStyle = "rgba(201,168,76,0.35)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // ── LEFT ARM
+        let laRot =
+          expr === "praying"
+            ? -0.65
+            : expr === "sad"
+              ? 0.2
+              : -0.12 + Math.sin(t * 0.05) * 0.06;
+        if (expr === "excited") laRot = -0.35 + Math.sin(t * 0.1) * 0.2;
+        ctx.save();
+        ctx.translate(cx - W * 0.2, bodyTop + H * 0.04);
+        ctx.rotate(laRot);
+        ctx.beginPath();
+        ctx.roundRect(-W * 0.055, 0, W * 0.11, H * 0.2, W * 0.055);
+        ctx.fillStyle = "#1d4d2d";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(0, H * 0.21, W * 0.075, H * 0.065, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "#f5c8a0";
+        ctx.fill();
+        ctx.restore();
+
+        // ── RIGHT ARM (waves if expr=wave)
+        let raRot =
+          expr === "praying" ? 0.65 : 0.12 + Math.sin(t * 0.05 + 1) * 0.06;
+        if (expr === "wave") raRot = -0.9 + Math.sin(t * 0.13) * 0.55;
+        if (expr === "excited") raRot = 0.35 + Math.sin(t * 0.1 + 1) * 0.2;
+        ctx.save();
+        ctx.translate(cx + W * 0.2, bodyTop + H * 0.04);
+        ctx.rotate(raRot);
+        ctx.beginPath();
+        ctx.roundRect(-W * 0.055, 0, W * 0.11, H * 0.2, W * 0.055);
+        ctx.fillStyle = "#1d4d2d";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(0, H * 0.21, W * 0.075, H * 0.065, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "#f5c8a0";
+        ctx.fill();
+        // wave sparkles
+        if (expr === "wave") {
+          for (let i = 0; i < 4; i++) {
+            const sa = t * 0.12 + i * 1.57;
+            ctx.beginPath();
+            ctx.arc(
+              Math.cos(sa) * W * 0.2,
+              H * 0.12 + Math.sin(sa) * H * 0.1,
+              2.5,
+              0,
+              Math.PI * 2,
+            );
+            ctx.fillStyle = `rgba(255,220,80,${Math.abs(Math.sin(sa + i))})`;
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        // praying hands joined
+        if (expr === "praying") {
+          const ph = bodyTop + H * 0.22;
+          ctx.beginPath();
+          ctx.ellipse(cx, ph, W * 0.14, H * 0.08, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "#f5c8a0";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(201,168,76,0.5)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          const dg = ctx.createRadialGradient(cx, ph, 2, cx, ph, W * 0.3);
+          dg.addColorStop(0, "rgba(255,220,80,0.25)");
+          dg.addColorStop(1, "rgba(255,220,80,0)");
+          ctx.fillStyle = dg;
+          ctx.beginPath();
+          ctx.ellipse(cx, ph, W * 0.3, H * 0.18, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // ── NECK
+        ctx.beginPath();
+        ctx.roundRect(
+          cx - W * 0.07,
+          headCY + headRY * 0.85,
+          W * 0.14,
+          H * 0.08,
+          4,
+        );
+        ctx.fillStyle = "#f0b885";
+        ctx.fill();
+
+        // ── HEAD
+        const hg = ctx.createRadialGradient(
+          cx - W * 0.06,
+          headCY - headRY * 0.2,
+          4,
+          cx,
+          headCY,
+          headRX,
+        );
+        hg.addColorStop(0, "#fdddb5");
+        hg.addColorStop(0.55, "#f5c07a");
+        hg.addColorStop(1, "#e8a85a");
+        ctx.beginPath();
+        ctx.ellipse(cx, headCY, headRX, headRY, 0, 0, Math.PI * 2);
+        ctx.fillStyle = hg;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(200,140,70,0.3)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        // ── HAIR (dark spiky anime)
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx - headRX, headCY);
+        ctx.quadraticCurveTo(
+          cx - headRX * 1.3,
+          headCY - headRY * 0.3,
+          cx - headRX * 0.6,
+          headCY - headRY * 0.35,
+        );
+        ctx.quadraticCurveTo(
+          cx - headRX * 0.9,
+          headCY - headRY * 0.6,
+          cx - headRX * 0.2,
+          headCY - headRY * 0.5,
+        );
+        ctx.quadraticCurveTo(
+          cx - headRX * 0.1,
+          headCY - headRY * 0.75,
+          cx,
+          headCY - headRY * 0.6,
+        );
+        ctx.quadraticCurveTo(
+          cx + headRX * 0.1,
+          headCY - headRY * 0.75,
+          cx + headRX * 0.25,
+          headCY - headRY * 0.5,
+        );
+        ctx.quadraticCurveTo(
+          cx + headRX * 0.75,
+          headCY - headRY * 0.55,
+          cx + headRX * 0.55,
+          headCY - headRY * 0.3,
+        );
+        ctx.quadraticCurveTo(
+          cx + headRX * 1.1,
+          headCY - headRY * 0.25,
+          cx + headRX,
+          headCY,
+        );
+        ctx.ellipse(
+          cx,
+          headCY - headRY * 0.05,
+          headRX,
+          headRY,
+          0,
+          Math.PI,
+          Math.PI * 2,
+        );
+        const hh = ctx.createLinearGradient(cx, headCY - headRY, cx, headCY);
+        hh.addColorStop(0, "#110500");
+        hh.addColorStop(0.5, "#2e0f00");
+        hh.addColorStop(1, "#1a0800");
+        ctx.fillStyle = hh;
+        ctx.fill();
+        ctx.restore();
+
+        // ── TURBAN
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(
+          cx,
+          headCY - headRY * 0.28,
+          headRX * 1.0,
+          headRY * 0.38,
+          0,
+          Math.PI,
+          Math.PI * 2,
+        );
+        const tg = ctx.createLinearGradient(
+          cx - headRX,
+          headCY - headRY * 0.5,
+          cx + headRX,
+          headCY - headRY * 0.1,
+        );
+        tg.addColorStop(0, "#1b3d2a");
+        tg.addColorStop(0.5, "#2c6040");
+        tg.addColorStop(1, "#1b3d2a");
+        ctx.fillStyle = tg;
+        ctx.fill();
+        // gold band
+        ctx.beginPath();
+        ctx.ellipse(
+          cx,
+          headCY - headRY * 0.24,
+          headRX * 0.98,
+          headRY * 0.16,
+          0,
+          0,
+          Math.PI * 2,
+        );
+        ctx.fillStyle = "rgba(201,168,76,0.45)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(201,168,76,0.8)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        // tail drape
+        ctx.beginPath();
+        ctx.moveTo(cx + headRX * 0.68, headCY - headRY * 0.28);
+        ctx.quadraticCurveTo(
+          cx + headRX * 1.15,
+          headCY - headRY * 0.1,
+          cx + headRX * 0.95,
+          headCY + headRY * 0.1,
+        );
+        ctx.quadraticCurveTo(
+          cx + headRX * 0.7,
+          headCY + headRY * 0.15,
+          cx + headRX * 0.5,
+          headCY + headRY * 0.0,
+        );
+        ctx.quadraticCurveTo(
+          cx + headRX * 0.75,
+          headCY - headRY * 0.08,
+          cx + headRX * 0.5,
+          headCY - headRY * 0.22,
+        );
+        ctx.closePath();
+        ctx.fillStyle = "#1b3d2a";
+        ctx.fill();
+        ctx.restore();
+
+        // ── EYES
+        const eyeY = headCY + headRY * 0.08;
+        const lEX = cx - headRX * 0.38,
+          rEX = cx + headRX * 0.38;
+        const eW = headRX * 0.27,
+          eH = headRY * 0.28;
+        const blinkH =
+          Math.floor(t / 130) % 7 === 0 && t % 7 < 4 ? eH * 0.08 : eH;
+
+        // eye whites
+        [lEX, rEX].forEach((ex) => {
+          ctx.beginPath();
+          ctx.ellipse(ex, eyeY, eW, blinkH, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "white";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(50,25,10,0.4)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+
+        // iris colors per expression
+        const irisMap = {
+          happy: "#3a9a55",
+          sad: "#4a5a8a",
+          amazed: "#8a6030",
+          praying: "#2a6a8a",
+          excited: "#9a3050",
+          wave: "#3a8a45",
+          neutral: "#4a6a4a",
+        };
+        const ic = irisMap[expr] || "#4a6a4a";
+        [lEX, rEX].forEach((ex) => {
+          const ig = ctx.createRadialGradient(
+            ex - 1,
+            eyeY - 2,
+            0,
+            ex,
+            eyeY,
+            eW * 0.72,
+          );
+          ig.addColorStop(0, "rgba(255,255,255,0.9)");
+          ig.addColorStop(0.15, ic);
+          ig.addColorStop(0.7, ic);
+          ig.addColorStop(1, "#080808");
+          ctx.beginPath();
+          ctx.ellipse(ex, eyeY, eW * 0.72, blinkH * 0.78, 0, 0, Math.PI * 2);
+          ctx.fillStyle = ig;
+          ctx.fill();
+          // pupil
+          ctx.beginPath();
+          ctx.ellipse(ex, eyeY, eW * 0.3, blinkH * 0.32, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "#040404";
+          ctx.fill();
+          // shine
+          ctx.beginPath();
+          ctx.ellipse(
+            ex - eW * 0.22,
+            eyeY - blinkH * 0.28,
+            eW * 0.14,
+            eH * 0.1,
+            0,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fillStyle = "rgba(255,255,255,0.95)";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(
+            ex + eW * 0.1,
+            eyeY - blinkH * 0.18,
+            eW * 0.07,
+            eH * 0.06,
+            0,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fillStyle = "rgba(255,255,255,0.6)";
+          ctx.fill();
+        });
+
+        // eyebrows
+        ctx.lineWidth = 2.2;
+        ctx.strokeStyle = "#2d1000";
+        if (expr === "sad") {
+          ctx.beginPath();
+          ctx.moveTo(lEX - eW, eyeY - eH * 1.35);
+          ctx.quadraticCurveTo(lEX, eyeY - eH * 1.6, lEX + eW, eyeY - eH * 1.2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(rEX - eW, eyeY - eH * 1.2);
+          ctx.quadraticCurveTo(
+            rEX,
+            eyeY - eH * 1.6,
+            rEX + eW,
+            eyeY - eH * 1.35,
+          );
+          ctx.stroke();
+          // tear
+          const ta = Math.abs(Math.sin(t * 0.05));
+          ctx.beginPath();
+          ctx.moveTo(lEX - 1, eyeY + eH);
+          ctx.quadraticCurveTo(
+            lEX,
+            eyeY + eH + 7 * ta,
+            lEX - 1,
+            eyeY + eH + 13 * ta,
+          );
+          ctx.strokeStyle = `rgba(100,160,255,${ta})`;
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        } else if (expr === "amazed") {
+          ctx.strokeStyle = "#2d1000";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(lEX - eW, eyeY - eH * 1.9);
+          ctx.lineTo(lEX + eW, eyeY - eH * 1.9);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(rEX - eW, eyeY - eH * 1.9);
+          ctx.lineTo(rEX + eW, eyeY - eH * 1.9);
+          ctx.stroke();
+        } else {
+          ctx.strokeStyle = "#2d1000";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(lEX - eW, eyeY - eH * 1.55);
+          ctx.quadraticCurveTo(
+            lEX,
+            eyeY - eH * 1.95,
+            lEX + eW,
+            eyeY - eH * 1.55,
+          );
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(rEX - eW, eyeY - eH * 1.55);
+          ctx.quadraticCurveTo(
+            rEX,
+            eyeY - eH * 1.95,
+            rEX + eW,
+            eyeY - eH * 1.55,
+          );
+          ctx.stroke();
+        }
+
+        // nose dot
+        ctx.beginPath();
+        ctx.arc(cx, eyeY + headRY * 0.3, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(175,90,40,0.45)";
+        ctx.fill();
+
+        // mouth
+        const mY = headCY + headRY * 0.55;
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#c05000";
+        if (expr === "happy" || expr === "excited" || expr === "wave") {
+          ctx.beginPath();
+          ctx.arc(cx, mY - 4, headRX * 0.27, 0.1, Math.PI - 0.1);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, mY - 4, headRX * 0.21, 0.2, Math.PI - 0.2);
+          ctx.fillStyle = "white";
+          ctx.fill();
+        } else if (expr === "sad") {
+          ctx.beginPath();
+          ctx.arc(cx, mY + 6, headRX * 0.2, Math.PI + 0.2, Math.PI * 2 - 0.2);
+          ctx.stroke();
+        } else if (expr === "amazed") {
+          ctx.beginPath();
+          ctx.ellipse(cx, mY, headRX * 0.13, headRY * 0.14, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = "#c05000";
+          ctx.stroke();
+          ctx.fillStyle = "#8a3000";
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(cx, mY - 3, headRX * 0.18, 0.15, Math.PI - 0.15);
+          ctx.stroke();
+        }
+
+        // cheeks
+        if (["happy", "excited", "wave", "amazed"].includes(expr)) {
+          ctx.beginPath();
+          ctx.ellipse(
+            lEX - eW * 0.3,
+            eyeY + eH * 0.85,
+            eW * 0.5,
+            eH * 0.32,
+            0,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fillStyle = "rgba(255,110,110,0.22)";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.ellipse(
+            rEX + eW * 0.3,
+            eyeY + eH * 0.85,
+            eW * 0.5,
+            eH * 0.32,
+            0,
+            0,
+            Math.PI * 2,
+          );
+          ctx.fillStyle = "rgba(255,110,110,0.22)";
+          ctx.fill();
+        }
+
+        // ── SPARKLES (excited / amazed)
+        if (expr === "excited" || expr === "wave") {
+          for (let i = 0; i < 6; i++) {
+            const sa = t * 0.07 + i * (Math.PI / 3);
+            const sx = cx + Math.cos(sa) * W * 0.42,
+              sy = H * 0.4 + Math.sin(sa) * H * 0.22;
+            const ss = 1.5 + Math.sin(t * 0.12 + i) * 1.2;
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(t * 0.05 + i);
+            ctx.beginPath();
+            for (let p = 0; p < 4; p++) {
+              const a = (p * Math.PI) / 2;
+              p === 0
+                ? ctx.moveTo(Math.cos(a) * ss * 4, Math.sin(a) * ss * 4)
+                : ctx.lineTo(Math.cos(a) * ss * 4, Math.sin(a) * ss * 4);
+              ctx.lineTo(
+                Math.cos(a + Math.PI / 4) * ss * 1.5,
+                Math.sin(a + Math.PI / 4) * ss * 1.5,
+              );
+            }
+            ctx.closePath();
+            ctx.fillStyle = `rgba(255,220,80,${0.5 + Math.sin(t * 0.14 + i) * 0.4})`;
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        // ── PRAYING STARS
+        if (expr === "praying") {
+          for (let i = 0; i < 5; i++) {
+            const sx = cx - headRX * 0.9 + i * headRX * 0.45;
+            const sy = headCY - headRY * 1.6 - Math.sin(t * 0.06 + i) * 7;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 2 + Math.sin(t * 0.09 + i), 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,215,60,${0.4 + Math.sin(t * 0.08 + i) * 0.5})`;
+            ctx.fill();
+          }
+        }
+
+        ctx.restore();
+      }
+
+      // ══════════════════════════════════════
+      //  FLOATING GUIDE STATE
+      // ══════════════════════════════════════
+      const guideCanvas = document.getElementById("guide-canvas");
+      const gCtx = guideCanvas.getContext("2d");
+      const bubbleEl = document.getElementById("speech-bubble");
+      const bubbleText = document.getElementById("bubble-text");
+      let guideExpr = "wave",
+        currentZone = -1,
+        bubbleTimer;
+
+      const zones = [
+        {
+          expr: "wave",
+          msg: "✨ As-salamu Alaykum! I'm Nuri! Scroll down for our story! 🎒",
+        },
+        {
+          expr: "happy",
+          msg: "🌟 Ch.1: The Prophet ﷺ was sooo brave walking far in the hot sun! 🌞",
+        },
+        {
+          expr: "sad",
+          msg: "😢 Ch.2: People were mean... but Prophet ﷺ stayed calm. We can too! 💪",
+        },
+        {
+          expr: "neutral",
+          msg: "🍇 Ch.3: Addas was kind — always say Bismillah like him! 💛",
+        },
+        {
+          expr: "amazed",
+          msg: "😲 Ch.4: An ANGEL came! Allah was watching the WHOLE time! ✨",
+        },
+        {
+          expr: "praying",
+          msg: '🤲 Ch.5: The most beautiful prayer ever! Say "Ya Allah I trust YOU!" 💛',
+        },
+        {
+          expr: "excited",
+          msg: "🎉 Ch.6: So many SUPERPOWERS we learned today! YOU are amazing! ⭐",
+        },
+        {
+          expr: "wave",
+          msg: "👋 You finished! Allah is ALWAYS with you! As-salamu Alaykum! 🌟",
+        },
+      ];
+
+      function showBubble(msg) {
+        bubbleText.textContent = msg;
+        bubbleEl.classList.remove("hidden");
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => bubbleEl.classList.add("hidden"), 5000);
+      }
+
+      window.addEventListener("scroll", () => {
+        const pct =
+          window.scrollY / (document.body.scrollHeight - window.innerHeight);
+        const z = Math.min(Math.floor(pct * 8), 7);
+        if (z !== currentZone) {
+          currentZone = z;
+          guideExpr = zones[z].expr;
+          showBubble(zones[z].msg);
+          guideCanvas.classList.add("bounce");
+          setTimeout(() => guideCanvas.classList.remove("bounce"), 600);
+        }
+      });
+
+      // ══════════════════════════════════════
+      //  WELCOME OVERLAY
+      // ══════════════════════════════════════
+      const wgCtx = document.getElementById("welcome-guide").getContext("2d");
+      const wcCanvas = document.getElementById("welcome-canvas");
+      const wcCtx = wcCanvas.getContext("2d");
+      function resizeWC() {
+        wcCanvas.width = window.innerWidth;
+        wcCanvas.height = window.innerHeight;
+      }
+      resizeWC();
+
+      const confetti = [];
+      for (let i = 0; i < 90; i++)
+        confetti.push({
+          x: Math.random() * 9999,
+          y: Math.random() * 9999 - window.innerHeight,
+          r: Math.random() * 7 + 3,
+          c: `hsl(${Math.random() * 60 + 25},90%,62%)`,
+          vy: Math.random() * 2.2 + 0.8,
+          vx: (Math.random() - 0.5) * 1.8,
+          rot: Math.random() * 360,
+          rs: Math.random() * 5 - 2.5,
+        });
+
+      function startJourney() {
+        const ov = document.getElementById("welcome-overlay");
+        ov.classList.add("gone");
+        setTimeout(() => showBubble(zones[0].msg), 600);
+      }
+
+      // ══════════════════════════════════════
+      //  BG CANVAS
+      // ══════════════════════════════════════
+      const bgC = document.getElementById("bg-canvas");
+      const bgX = bgC.getContext("2d");
+      const stars = [];
+      function resizeBg() {
+        bgC.width = window.innerWidth;
+        bgC.height = window.innerHeight;
+      }
+      resizeBg();
+      for (let i = 0; i < 300; i++)
+        stars.push({
+          x: Math.random() * 99999,
+          y: Math.random() * 99999,
+          r: Math.random() * 1.5 + 0.2,
+          sp: Math.random() * 0.005 + 0.002,
+          ph: Math.random() * Math.PI * 2,
+        });
+
+      function drawBg(t) {
+        bgX.clearRect(0, 0, bgC.width, bgC.height);
+        const g = bgX.createRadialGradient(
+          bgC.width / 2,
+          bgC.height / 2,
+          0,
+          bgC.width / 2,
+          bgC.height / 2,
+          bgC.width,
+        );
+        g.addColorStop(0, "rgba(18,10,15,1)");
+        g.addColorStop(0.5, "rgba(10,6,8,1)");
+        g.addColorStop(1, "rgba(5,3,4,1)");
+        bgX.fillStyle = g;
+        bgX.fillRect(0, 0, bgC.width, bgC.height);
+        stars.forEach((s) => {
+          const f = Math.sin(t * s.sp + s.ph) * 0.4 + 0.6;
+          bgX.beginPath();
+          bgX.arc(s.x % bgC.width, s.y % bgC.height, s.r, 0, Math.PI * 2);
+          bgX.fillStyle = `rgba(240,220,180,${f * 0.8})`;
+          bgX.fill();
+        });
+      }
+
+      // ══════════════════════════════════════
+      //  HERO CANVAS
+      // ══════════════════════════════════════
+      const heroC = document.getElementById("hero-canvas");
+      const hX = heroC.getContext("2d");
+      function resizeHero() {
+        heroC.width = window.innerWidth;
+        heroC.height = window.innerHeight;
+      }
+      resizeHero();
+      const hStones = [];
+      for (let i = 0; i < 30; i++)
+        hStones.push({
+          x: Math.random() * 99999,
+          y: Math.random() * 400 - 100,
+          r: Math.random() * 4 + 2,
+          vy: Math.random() * 1.5 + 0.5,
+          vx: (Math.random() - 0.5) * 0.8,
+          trail: [],
+        });
+
+      function drawProphetSil(ctx, x, y, h, t) {
+        const sc = h / 400,
+          sw = Math.sin(t * 0.008) * 3;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(sc, sc);
+        ctx.save();
+        ctx.scale(1, 0.12);
+        ctx.translate(20, 0);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 80, 40, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0,0,0,.4)";
+        ctx.fill();
+        ctx.restore();
+        ctx.beginPath();
+        ctx.moveTo(-30 + sw, -350);
+        ctx.quadraticCurveTo(-40 + sw, -200, -50, 0);
+        ctx.lineTo(50, 0);
+        ctx.quadraticCurveTo(40 + sw, -200, 30 + sw, -350);
+        ctx.closePath();
+        const rg = ctx.createLinearGradient(-50, 0, 50, 0);
+        rg.addColorStop(0, "rgba(12,7,4,1)");
+        rg.addColorStop(0.4, "rgba(20,12,7,1)");
+        rg.addColorStop(1, "rgba(10,5,3,1)");
+        ctx.fillStyle = rg;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(201,168,76,.15)";
+        ctx.lineWidth = 1 / sc;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(30 + sw, -330);
+        ctx.quadraticCurveTo(100, -200, 80, -10);
+        ctx.quadraticCurveTo(60, -5, 50, 0);
+        ctx.quadraticCurveTo(40 + sw, -200, 30 + sw, -350);
+        ctx.closePath();
+        ctx.fillStyle = "rgba(8,5,3,.9)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.roundRect(-12 + sw, -375, 24, 30, 5);
+        ctx.fillStyle = "rgba(15,9,5,1)";
+        ctx.fill();
+        const hg = ctx.createRadialGradient(-5 + sw, -390, 5, sw, -385, 30);
+        hg.addColorStop(0, "rgba(20,12,7,1)");
+        hg.addColorStop(0.6, "rgba(12,7,4,1)");
+        hg.addColorStop(1, "rgba(5,3,2,1)");
+        ctx.beginPath();
+        ctx.ellipse(sw, -390, 22, 27, 0, 0, Math.PI * 2);
+        ctx.fillStyle = hg;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(sw, -405, 26, 12, 0, Math.PI, Math.PI * 2);
+        const tg = ctx.createLinearGradient(-26, -415, 26, -395);
+        tg.addColorStop(0, "rgba(15,10,6,1)");
+        tg.addColorStop(0.5, "rgba(25,16,9,1)");
+        tg.addColorStop(1, "rgba(10,6,4,1)");
+        ctx.fillStyle = tg;
+        ctx.fill();
+        ctx.strokeStyle = "rgba(201,168,76,.2)";
+        ctx.lineWidth = 0.5 / sc;
+        ctx.stroke();
+        ctx.save();
+        ctx.translate(-28 + sw, -310);
+        ctx.rotate(-0.25 + Math.sin(t * 0.006) * 0.05);
+        ctx.beginPath();
+        ctx.roundRect(-8, 0, 16, 100, 8);
+        ctx.fillStyle = "rgba(10,6,4,.9)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(0, 105, 10, 12, 0.3, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(15,9,5,1)";
+        ctx.fill();
+        ctx.restore();
+        ctx.save();
+        ctx.translate(28 + sw, -310);
+        ctx.rotate(0.3 + Math.sin(t * 0.006 + 1) * 0.05);
+        ctx.beginPath();
+        ctx.roundRect(-8, 0, 16, 95, 8);
+        ctx.fillStyle = "rgba(10,6,4,.9)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(0, 100, 10, 12, -0.3, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(15,9,5,1)";
+        ctx.fill();
+        ctx.restore();
+        const ag = ctx.createRadialGradient(sw, -250, 10, sw, -250, 200);
+        ag.addColorStop(0, "rgba(201,168,76,.06)");
+        ag.addColorStop(0.5, "rgba(201,168,76,.02)");
+        ag.addColorStop(1, "rgba(201,168,76,0)");
+        ctx.beginPath();
+        ctx.ellipse(sw, -250, 150, 220, 0, 0, Math.PI * 2);
+        ctx.fillStyle = ag;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawHero(t) {
+        const W = heroC.width,
+          H = heroC.height;
+        hX.clearRect(0, 0, W, H);
+        const sky = hX.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, "rgba(5,10,30,.95)");
+        sky.addColorStop(0.4, "rgba(15,8,20,.8)");
+        sky.addColorStop(0.7, "rgba(30,12,8,.6)");
+        sky.addColorStop(1, "rgba(40,20,10,.3)");
+        hX.fillStyle = sky;
+        hX.fillRect(0, 0, W, H);
+        const mcx = W * 0.72,
+          mcy = H * 0.22,
+          mR = Math.min(W, H) * 0.09;
+        hX.save();
+        hX.translate(mcx, mcy);
+        hX.rotate(t * 0.003);
+        const mg = hX.createRadialGradient(
+          -mR * 0.2,
+          -mR * 0.3,
+          mR * 0.1,
+          0,
+          0,
+          mR,
+        );
+        mg.addColorStop(0, "rgba(255,245,200,1)");
+        mg.addColorStop(0.4, "rgba(230,200,130,1)");
+        mg.addColorStop(0.8, "rgba(180,140,60,1)");
+        mg.addColorStop(1, "rgba(100,70,20,.8)");
+        hX.beginPath();
+        hX.arc(0, 0, mR, 0, Math.PI * 2);
+        hX.fillStyle = mg;
+        hX.fill();
+        hX.globalCompositeOperation = "destination-out";
+        hX.beginPath();
+        hX.arc(mR * 0.35, 0, mR * 0.82, 0, Math.PI * 2);
+        hX.fillStyle = "rgba(0,0,0,1)";
+        hX.fill();
+        hX.globalCompositeOperation = "source-over";
+        hX.restore();
+        hX.beginPath();
+        hX.moveTo(0, H);
+        hX.bezierCurveTo(
+          W * 0.1,
+          H * 0.55,
+          W * 0.3,
+          H * 0.5,
+          W * 0.5,
+          H * 0.58,
+        );
+        hX.bezierCurveTo(W * 0.7, H * 0.66, W * 0.85, H * 0.52, W, H * 0.56);
+        hX.lineTo(W, H);
+        const dg2 = hX.createLinearGradient(0, H * 0.5, 0, H);
+        dg2.addColorStop(0, "rgba(25,15,8,1)");
+        dg2.addColorStop(1, "rgba(10,6,4,1)");
+        hX.fillStyle = dg2;
+        hX.fill();
+        hX.beginPath();
+        hX.moveTo(0, H);
+        hX.bezierCurveTo(
+          W * 0.15,
+          H * 0.72,
+          W * 0.35,
+          H * 0.65,
+          W * 0.6,
+          H * 0.72,
+        );
+        hX.bezierCurveTo(W * 0.75, H * 0.77, W * 0.88, H * 0.68, W, H * 0.72);
+        hX.lineTo(W, H);
+        const dg = hX.createLinearGradient(0, H * 0.65, 0, H);
+        dg.addColorStop(0, "rgba(35,22,10,1)");
+        dg.addColorStop(0.4, "rgba(20,12,5,1)");
+        dg.addColorStop(1, "rgba(8,4,2,1)");
+        hX.fillStyle = dg;
+        hX.fill();
+        drawProphetSil(hX, W * 0.35, H * 0.67, H * 0.38, t);
+        hStones.forEach((s) => {
+          s.trail.push({ x: s.x, y: s.y });
+          if (s.trail.length > 8) s.trail.shift();
+          s.y += s.vy;
+          s.x += s.vx;
+          if (s.y > H * 0.75) {
+            s.y = -10;
+            s.x = Math.random() * W;
+            s.trail = [];
+          }
+          s.trail.forEach((p, i) => {
+            hX.beginPath();
+            hX.arc(p.x % W, p.y, s.r * (i / s.trail.length), 0, Math.PI * 2);
+            hX.fillStyle = `rgba(160,100,60,${(i / s.trail.length) * 0.2})`;
+            hX.fill();
+          });
+          hX.beginPath();
+          hX.arc(s.x % W, s.y, s.r, 0, Math.PI * 2);
+          const sg = hX.createRadialGradient(
+            (s.x % W) - s.r * 0.3,
+            s.y - s.r * 0.3,
+            0,
+            s.x % W,
+            s.y,
+            s.r,
+          );
+          sg.addColorStop(0, "rgba(180,130,80,.8)");
+          sg.addColorStop(1, "rgba(80,50,20,.4)");
+          hX.fillStyle = sg;
+          hX.fill();
+        });
+      }
+
+      // ══════════════════════════════════════
+      //  CHARACTER CANVAS
+      // ══════════════════════════════════════
+      const charC = document.getElementById("character-canvas");
+      const cX = charC.getContext("2d");
+      function resizeChar() {
+        charC.width = charC.offsetWidth || window.innerWidth;
+        charC.height = charC.offsetHeight || window.innerHeight;
+      }
+      resizeChar();
+      const cStones = [];
+      for (let i = 0; i < 20; i++)
+        cStones.push({
+          x: Math.random(),
+          y: Math.random() * 0.4,
+          r: Math.random() * 3 + 1,
+          vy: Math.random() + 0.5,
+          vx: (Math.random() - 0.5) * 0.4,
+        });
+
+      function drawCharScene(t) {
+        const W = charC.width,
+          H = charC.height;
+        if (!W || !H) return;
+        cX.clearRect(0, 0, W, H);
+        const sky = cX.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, "rgba(5,8,20,1)");
+        sky.addColorStop(0.6, "rgba(15,8,12,1)");
+        sky.addColorStop(1, "rgba(25,12,8,1)");
+        cX.fillStyle = sky;
+        cX.fillRect(0, 0, W, H);
+        for (let i = 0; i < 80; i++) {
+          const sx = (Math.sin(i * 7.3) * 0.5 + 0.5) * W,
+            sy = (Math.sin(i * 4.7) * 0.5 + 0.5) * H * 0.5,
+            f = Math.sin(t * 0.005 + i) * 0.4 + 0.6;
+          cX.beginPath();
+          cX.arc(sx, sy, 0.8, 0, Math.PI * 2);
+          cX.fillStyle = `rgba(220,200,160,${f * 0.7})`;
+          cX.fill();
+        }
+        cX.beginPath();
+        cX.moveTo(0, H * 0.7);
+        cX.bezierCurveTo(
+          W * 0.15,
+          H * 0.3,
+          W * 0.3,
+          H * 0.55,
+          W * 0.5,
+          H * 0.25,
+        );
+        cX.bezierCurveTo(W * 0.65, H * 0.45, W * 0.8, H * 0.2, W, H * 0.5);
+        cX.lineTo(W, H);
+        cX.lineTo(0, H);
+        cX.closePath();
+        cX.fillStyle = "rgba(12,8,5,1)";
+        cX.fill();
+        cX.beginPath();
+        cX.moveTo(0, H * 0.82);
+        cX.bezierCurveTo(W * 0.3, H * 0.78, W * 0.6, H * 0.85, W, H * 0.8);
+        cX.lineTo(W, H);
+        cX.lineTo(0, H);
+        const gg = cX.createLinearGradient(0, H * 0.78, 0, H);
+        gg.addColorStop(0, "rgba(30,18,8,1)");
+        gg.addColorStop(1, "rgba(10,5,2,1)");
+        cX.fillStyle = gg;
+        cX.fill();
+        drawProphetSil(cX, W * 0.52, H * 0.8, H * 0.26, t + 100);
+        cX.save();
+        cX.globalAlpha = 0.05;
+        for (let i = 0; i < 8; i++) {
+          const a = (i * Math.PI) / 4 + t * 0.003;
+          cX.beginPath();
+          cX.moveTo(W * 0.52, H * 0.66);
+          cX.lineTo(
+            W * 0.52 + Math.cos(a) * H * 0.2,
+            H * 0.66 + Math.sin(a) * H * 0.2,
+          );
+          cX.strokeStyle = "rgba(201,168,76,1)";
+          cX.lineWidth = 2;
+          cX.stroke();
+        }
+        cX.restore();
+        drawProphetSil(cX, W * 0.65, H * 0.78, H * 0.3, t);
+        for (let i = 0; i < 8; i++) {
+          const bx = W * 0.62 + i * 8,
+            by = H * 0.825,
+            p = Math.sin(t * 0.01 + i) * 0.3 + 0.7;
+          cX.beginPath();
+          cX.arc(bx, by, 2 * p, 0, Math.PI * 2);
+          cX.fillStyle = `rgba(139,26,26,${0.5 * p})`;
+          cX.shadowBlur = 8;
+          cX.shadowColor = "rgba(139,26,26,.5)";
+          cX.fill();
+          cX.shadowBlur = 0;
+        }
+        cStones.forEach((s) => {
+          const sx = s.x * W,
+            sy = s.y * H;
+          s.y += (s.vy / H) * 0.8;
+          s.x += (s.vx / W) * 0.5;
+          if (s.y > 0.82) {
+            s.y = 0;
+            s.x = Math.random();
+          }
+          cX.beginPath();
+          cX.arc(sx, sy, s.r, 0, Math.PI * 2);
+          const sg = cX.createRadialGradient(
+            sx - s.r * 0.3,
+            sy - s.r * 0.3,
+            0,
+            sx,
+            sy,
+            s.r,
+          );
+          sg.addColorStop(0, "rgba(160,110,60,.7)");
+          sg.addColorStop(1, "rgba(60,35,15,.3)");
+          cX.fillStyle = sg;
+          cX.fill();
+        });
+      }
+
+      // ══════════════════════════════════════
+      //  PARTICLES
+      // ══════════════════════════════════════
+      const pC = document.getElementById("particles"),
+        pX = pC.getContext("2d");
+      const ptcls = [];
+      function resizeP() {
+        pC.width = window.innerWidth;
+        pC.height = window.innerHeight;
+      }
+      resizeP();
+      for (let i = 0; i < 55; i++)
+        ptcls.push({
+          x: Math.random() * 99999,
+          y: Math.random() * 99999,
+          r: Math.random() * 3 + 0.5,
+          vx: (Math.random() - 0.5) * 0.3,
+          vy: (Math.random() - 0.5) * 0.3,
+          a: Math.random() * 0.4 + 0.1,
+          g: Math.random() > 0.5,
+        });
+      function drawParts() {
+        pX.clearRect(0, 0, pC.width, pC.height);
+        ptcls.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          const px = p.x % pC.width,
+            py = p.y % pC.height;
+          pX.beginPath();
+          pX.arc(px, py, p.r, 0, Math.PI * 2);
+          const c = p.g
+            ? `rgba(201,168,76,${p.a})`
+            : `rgba(200,180,140,${p.a * 0.5})`;
+          pX.fillStyle = c;
+          pX.shadowBlur = 10;
+          pX.shadowColor = c;
+          pX.fill();
+          pX.shadowBlur = 0;
+        });
+      }
+
+      // ══════════════════════════════════════
+      //  SCROLL OBSERVER
+      // ══════════════════════════════════════
+      const obs = new IntersectionObserver(
+        (e) =>
+          e.forEach((en) => {
+            if (en.isIntersecting) en.target.classList.add("vis");
+          }),
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(
+          ".chapter-label,.chapter-title,.chapter-arabic,.body-text,.tl-item,.dua-box,.p-quote,.lesson-card,.stat-item,.guide-banner,.kids-box",
+        )
+        .forEach((el) => obs.observe(el));
+      document
+        .querySelectorAll(".lesson-card")
+        .forEach((c, i) => (c.style.transitionDelay = `${i * 0.1}s`));
+      document
+        .querySelectorAll(".tl-item")
+        .forEach((c, i) => (c.style.transitionDelay = `${i * 0.15}s`));
+      document
+        .querySelectorAll(".stat-item")
+        .forEach((c, i) => (c.style.transitionDelay = `${i * 0.2}s`));
+
+      // ══════════════════════════════════════
+      //  CURSOR
+      // ══════════════════════════════════════
+      const cur = document.getElementById("cursor"),
+        ring = document.getElementById("cursor-ring");
+      let mx = 0,
+        my = 0,
+        rx = 0,
+        ry = 0;
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        cur.style.left = mx + "px";
+        cur.style.top = my + "px";
+      });
+      (function animR() {
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        ring.style.left = rx + "px";
+        ring.style.top = ry + "px";
+        requestAnimationFrame(animR);
+      })();
+
+      // ══════════════════════════════════════
+      //  BANNER CANVASES
+      // ══════════════════════════════════════
+      const banners = document.querySelectorAll(".gbc");
+      banners.forEach((bc) => {
+        bc.width = 100;
+        bc.height = 138;
+      });
+
+      // ══════════════════════════════════════
+      //  MAIN LOOP
+      // ══════════════════════════════════════
+      let t = 0;
+      const ov = document.getElementById("welcome-overlay");
+
+      function loop() {
+        t++;
+        drawBg(t);
+        drawHero(t);
+        drawCharScene(t);
+        drawParts();
+        // guide
+        drawNuri(gCtx, 160, 220, guideExpr, t);
+        // welcome character
+        drawNuri(wgCtx, 180, 250, "wave", t);
+        // banners
+        banners.forEach((bc) => {
+          const bx = bc.getContext("2d");
+          drawNuri(
+            bx,
+            bc.width,
+            bc.height,
+            bc.getAttribute("data-expr") || "happy",
+            t,
+          );
+        });
+        // welcome confetti
+        if (!ov.classList.contains("gone")) {
+          wcCtx.clearRect(0, 0, wcCanvas.width, wcCanvas.height);
+          confetti.forEach((c) => {
+            c.y += c.vy;
+            c.x += c.vx;
+            c.rot += c.rs;
+            if (c.y > wcCanvas.height) c.y = -10;
+            wcCtx.save();
+            wcCtx.translate(c.x % wcCanvas.width, c.y);
+            wcCtx.rotate((c.rot * Math.PI) / 180);
+            wcCtx.fillStyle = c.c;
+            wcCtx.beginPath();
+            wcCtx.roundRect(-c.r, -c.r / 2, c.r * 2, c.r, 2);
+            wcCtx.fill();
+            wcCtx.restore();
+          });
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+
+      window.addEventListener("resize", () => {
+        resizeBg();
+        resizeHero();
+        resizeChar();
+        resizeP();
+        resizeWC();
+      });
+    </script>
+  </body>
+</html>

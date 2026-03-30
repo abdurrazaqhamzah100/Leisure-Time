@@ -1,0 +1,2799 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>NOOR Atelier — The World's Most Luxurious Hijab Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Cinzel:wght@400;600;700;900&family=Jost:wght@100;200;300;400;500&family=Noto+Naskh+Arabic:wght@400;700&family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      :root{
+        --gold:#c9a96e;--gold2:#e8c97a;--gold3:#a07840;--gold-pale:#f5ead8;
+        --deep:#06080f;--deep2:#0d1018;--deep3:#141620;
+        --rose:#e8738a;--blush:#fce4ec;
+        --teal:#2dd4bf;--violet:#8b5cf6;--sky:#38bdf8;
+        --cream:#fef9f2;--pearl:#fffcf8;
+        --c1:#ff6b9d;--c2:#c44bff;--c3:#4b6fff;--c4:#00d4ff;--c5:#00ffb3;
+      }
+      html{scroll-behavior:smooth;overflow-x:hidden}
+      body{font-family:'Jost',sans-serif;background:var(--deep);color:#fff;cursor:none;overflow-x:hidden}
+
+      /* ── CURSOR ── */
+      #cur-dot{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .15s,width .2s,height .2s,background .2s}
+      #cur-ring{position:fixed;width:38px;height:38px;border:1.5px solid rgba(201,169,110,.5);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .1s,height .1s}
+      body *:hover~#cur-dot,a:hover~#cur-dot,button:hover~#cur-dot{transform:translate(-50%,-50%) scale(2.5)}
+
+      /* ── LOADER ── */
+      #loader{position:fixed;inset:0;z-index:99997;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:opacity .9s,visibility .9s}
+      #loader.out{opacity:0;visibility:hidden;pointer-events:none}
+      .ld-arabic{font-family:'Noto Naskh Arabic',serif;font-size:5rem;background:linear-gradient(135deg,var(--gold),var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:ldPulse 1.6s ease-in-out infinite}
+      .ld-bar{width:220px;height:2px;background:rgba(255,255,255,.07);border-radius:2px;overflow:hidden}
+      .ld-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--c1),var(--c2),var(--c4));animation:ldFill 2.6s cubic-bezier(.4,0,.2,1) forwards}
+      .ld-label{font-family:'Cinzel',serif;font-size:.65rem;letter-spacing:.5em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+      @keyframes ldPulse{0%,100%{opacity:.5;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}
+      @keyframes ldFill{0%{width:0}100%{width:100%}}
+
+      /* ── BG CANVAS ── */
+      #bgCv{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+
+      /* ── PAGE WIPE ── */
+      #wipe{position:fixed;inset:0;z-index:9996;background:linear-gradient(135deg,var(--gold),var(--c1),var(--c2),var(--c4));transform:scaleY(0);transform-origin:top;pointer-events:none;transition:transform .45s cubic-bezier(.77,0,.18,1)}
+      #wipe.wipe-in{transform:scaleY(1);transform-origin:top}
+      #wipe.wipe-out{transform:scaleY(0);transform-origin:bottom}
+
+      /* ── NAV ── */
+      nav{position:fixed;top:0;width:100%;z-index:1000;padding:1.3rem 4rem;display:flex;align-items:center;justify-content:space-between;transition:all .5s}
+      nav.scrolled{background:rgba(6,8,15,.9);backdrop-filter:blur(28px);border-bottom:1px solid rgba(201,169,110,.1);box-shadow:0 2px 40px rgba(0,0,0,.5)}
+      .n-logo{font-family:'Cinzel',serif;font-size:1.7rem;font-weight:900;letter-spacing:.2em;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;cursor:none;text-decoration:none}
+      .n-links{display:flex;gap:2.2rem;list-style:none}
+      .n-links a{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55);text-decoration:none;transition:color .3s;cursor:none;position:relative;padding-bottom:2px}
+      .n-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:linear-gradient(90deg,var(--gold),var(--c1));transition:width .4s}
+      .n-links a:hover{color:#fff}.n-links a:hover::after{width:100%}
+      .n-right{display:flex;align-items:center;gap:1rem}
+      .n-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.55);font-size:.95rem;display:flex;align-items:center;justify-content:center;cursor:none;transition:all .3s;position:relative}
+      .n-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.08)}
+      .cart-badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 3px;border-radius:20px;background:linear-gradient(135deg,var(--c1),var(--c2));font-size:.58rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+      .hamburger{display:none;flex-direction:column;gap:5px;cursor:none;background:none;border:none;padding:5px}
+      .hamburger span{display:block;width:22px;height:1.5px;background:var(--gold);transition:all .3s}
+
+      /* ── PAGES ── */
+      .pg{display:none;min-height:100vh;position:relative;z-index:1}
+      .pg.active{display:block}
+
+      /* ══════════════ HOME PAGE ══════════════ */
+
+      /* HERO */
+      #hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+      .hero-bg{position:absolute;inset:0;overflow:hidden}
+      .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(.35) saturate(1.2)}
+      .hero-gradient{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,8,15,.3) 0%,rgba(6,8,15,.15) 40%,rgba(6,8,15,.7) 80%,var(--deep) 100%)}
+      .hero-color-overlay{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(201,169,110,.12),transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(196,75,255,.1),transparent 55%),radial-gradient(ellipse at 60% 80%,rgba(0,212,255,.08),transparent 50%)}
+      .hero-content{position:relative;z-index:2;text-align:center;padding:8rem 2rem 5rem;max-width:860px}
+      .h-arabic{font-family:'Noto Naskh Arabic',serif;font-size:1.6rem;color:var(--gold);margin-bottom:1.2rem;opacity:0;animation:fadeUp .8s .3s both;letter-spacing:.05em}
+      .h-eyebrow{font-size:.65rem;letter-spacing:.45em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .5s both}
+      .h-title{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,8.5vw,7.5rem);font-weight:700;line-height:1;margin-bottom:1.8rem;opacity:0;animation:fadeUp .9s .7s both}
+      .h-title .t1{display:block;color:#fff;font-weight:300;letter-spacing:.04em}
+      .h-title .t2{display:block;font-style:italic;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+      .h-title .t3{display:block;font-size:.4em;letter-spacing:.18em;font-style:normal;font-weight:400;color:rgba(255,255,255,.45);font-family:'Cinzel',serif;margin-top:.5rem}
+      .h-sub{font-size:1rem;font-weight:200;color:rgba(255,255,255,.5);line-height:1.9;max-width:520px;margin:0 auto 2.5rem;opacity:0;animation:fadeUp .9s .9s both}
+      .h-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .9s 1.1s both}
+      .btn-glow{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2.6rem;border-radius:2px;font-family:'Cinzel',serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:none;position:relative;overflow:hidden;transition:all .35s}
+      .btn-glow.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--deep);font-weight:700;box-shadow:0 6px 40px rgba(201,169,110,.35)}
+      .btn-glow.gold:hover{transform:translateY(-3px);box-shadow:0 12px 50px rgba(201,169,110,.5)}
+      .btn-glow.outline{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.8);backdrop-filter:blur(8px)}
+      .btn-glow.outline:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.08)}
+      .hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fadeUp .8s 1.6s both}
+      .scroll-line{width:1px;height:45px;background:linear-gradient(to bottom,transparent,var(--gold));animation:scrollPulse 2s ease-in-out infinite}
+      .scroll-txt{font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+      @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+      @keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+      /* MARQUEE */
+      .mq-wrap{position:relative;z-index:2;overflow:hidden;padding:.75rem 0;background:rgba(201,169,110,.06);border-top:1px solid rgba(201,169,110,.1);border-bottom:1px solid rgba(201,169,110,.1)}
+      .mq-inner{display:flex;animation:mqRoll 28s linear infinite;white-space:nowrap}
+      .mq-inner:hover{animation-play-state:paused}
+      .mq-item{display:inline-flex;align-items:center;gap:1.5rem;padding:0 2rem;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:300}
+      .mq-dot{width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:.5}
+      @keyframes mqRoll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+      /* FEATURED */
+      .featured{padding:6rem 4rem;position:relative;z-index:2}
+      .sec-eyebrow{font-size:.65rem;letter-spacing:.35em;text-transform:uppercase;display:flex;align-items:center;gap:1rem;margin-bottom:.8rem}
+      .sec-eyebrow::before{content:'';display:block;width:36px;height:1px;background:var(--gold)}
+      .sec-h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.4rem);font-weight:600;line-height:1.1;margin-bottom:.6rem}
+      .sec-h2 em{font-style:italic;background:linear-gradient(135deg,var(--gold),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+      .sec-sub{font-size:.88rem;font-weight:200;color:rgba(255,255,255,.4);line-height:1.8;max-width:480px;margin-bottom:3rem}
+
+      /* Featured grid */
+      .feat-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:1.2rem}
+      .feat-card{border-radius:12px;overflow:hidden;cursor:none;position:relative;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+      .feat-card.tall{grid-row:span 2}
+      .feat-card:hover{transform:translateY(-8px)}
+      .feat-img{width:100%;height:100%;min-height:280px;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.22,1,.36,1);filter:brightness(.85)}
+      .feat-card.tall .feat-img{min-height:560px}
+      .feat-card:hover .feat-img{transform:scale(1.05);filter:brightness(.75)}
+      .feat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,15,.92) 0%,rgba(6,8,15,.2) 55%,transparent 100%)}
+      .feat-badge{position:absolute;top:1rem;left:1rem;padding:.28rem .75rem;border-radius:20px;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--c1));color:var(--deep)}
+      .feat-body{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;transform:translateY(6px);transition:transform .4s}
+      .feat-card:hover .feat-body{transform:none}
+      .feat-cat{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+      .feat-name{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;margin-bottom:.25rem;line-height:1.2}
+      .feat-price{font-size:.8rem;font-weight:200;color:rgba(255,255,255,.5)}.feat-price strong{color:var(--gold);font-weight:600}
+      .feat-cta{position:absolute;top:1rem;right:1rem;padding:.4rem 1rem;border-radius:20px;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.15);cursor:none;opacity:0;transform:translateY(-6px);transition:all .35s}
+      .feat-card:hover .feat-cta{opacity:1;transform:none}
+      .feat-cta:hover{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+
+      /* HIJAB STYLES */
+      .styles-sec{padding:6rem 4rem;position:relative;z-index:2}
+      .styles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem}
+      .style-card{border-radius:14px;overflow:hidden;cursor:none;position:relative;transition:transform .45s,box-shadow .45s;border:1px solid rgba(255,255,255,.05)}
+      .style-card:hover{transform:translateY(-10px) scale(1.01);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+      .style-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:brightness(.75) saturate(1.1);transition:filter .4s,transform .5s}
+      .style-card:hover .style-img{filter:brightness(.6) saturate(1.3);transform:scale(1.06)}
+      .style-info{position:absolute;bottom:0;left:0;right:0;padding:1.5rem;background:linear-gradient(to top,rgba(6,8,15,.95) 0%,transparent 100%)}
+      .style-tag{display:inline-block;padding:.22rem .7rem;border-radius:20px;font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:.4rem}
+      .style-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;margin-bottom:.2rem}
+      .style-desc{font-size:.72rem;font-weight:200;color:rgba(255,255,255,.45);line-height:1.5}
+
+      /* SERIES SECTION */
+      .series-sec{padding:6rem 4rem;position:relative;z-index:2}
+      .s-tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.5rem 0 2.5rem}
+      .s-tab{padding:.55rem 1.4rem;border-radius:25px;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.45);cursor:none;background:transparent;transition:all .3s}
+      .s-tab.on{background:linear-gradient(135deg,var(--gold),var(--c1));color:var(--deep);border-color:transparent;font-weight:700;box-shadow:0 4px 20px rgba(201,169,110,.25)}
+      .s-tab:hover:not(.on){border-color:rgba(201,169,110,.3);color:var(--gold)}
+      .s-content{display:none}.s-content.on{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+      .s-card{border-radius:12px;overflow:hidden;cursor:none;position:relative;transition:transform .45s,box-shadow .45s;border:1px solid rgba(255,255,255,.05)}
+      .s-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+      .s-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:brightness(.78);transition:filter .4s,transform .5s}
+      .s-card:hover .s-img{filter:brightness(.65);transform:scale(1.05)}
+      .s-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,15,.92) 0%,transparent 55%)}
+      .s-body{position:absolute;bottom:0;left:0;right:0;padding:1.3rem}
+      .s-cat{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.25rem}
+      .s-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;margin-bottom:.2rem}
+      .s-price{font-size:.78rem;font-weight:200;color:rgba(255,255,255,.45)}.s-price b{color:var(--gold);font-weight:600}
+      .s-wish{position:absolute;top:.9rem;right:.9rem;width:34px;height:34px;border-radius:50%;background:rgba(6,8,15,.5);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:none;transition:all .3s;font-size:.85rem}
+      .s-wish:hover,.s-wish.on{background:rgba(255,80,120,.25);border-color:#ff5078}
+      .s-add{position:absolute;bottom:.9rem;right:.9rem;padding:.45rem 1rem;border-radius:6px;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;cursor:none;border:none;opacity:0;transform:translateX(8px);transition:all .35s;background:linear-gradient(135deg,var(--gold),var(--c1));color:var(--deep)}
+      .s-card:hover .s-add{opacity:1;transform:none}
+
+      /* TESTIMONIALS */
+      .testi-sec{padding:6rem 4rem;position:relative;z-index:2}
+      .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+      .t-card{border-radius:16px;padding:2.2rem;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);position:relative;overflow:hidden;transition:all .4s}
+      .t-card::before{content:'\201C';position:absolute;top:0;right:1.5rem;font-family:'Cormorant Garamond',serif;font-size:8rem;line-height:1;color:rgba(201,169,110,.06);pointer-events:none}
+      .t-card:hover{border-color:rgba(201,169,110,.2);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+      .t-stars{color:var(--gold);font-size:.82rem;letter-spacing:.06em;margin-bottom:1rem}
+      .t-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.7;color:rgba(255,255,255,.72);margin-bottom:1.5rem}
+      .t-auth{display:flex;align-items:center;gap.9rem}
+      .t-av{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,169,110,.3)}
+      .t-av-fall{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold3),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+      .t-name{font-size:.82rem;font-weight:500;color:#fff;margin-left:.8rem}
+      .t-loc{font-size:.68rem;color:var(--gold);letter-spacing:.06em;margin-left:.8rem}
+
+      /* CONTACT STRIP */
+      .contact-strip{padding:5rem 4rem;position:relative;z-index:2;text-align:center;border-top:1px solid rgba(201,169,110,.08);border-bottom:1px solid rgba(201,169,110,.08);background:rgba(201,169,110,.03)}
+      .contact-strip h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,3rem);font-weight:600;margin-bottom:.5rem}
+      .contact-strip p{font-size:.88rem;font-weight:200;color:rgba(255,255,255,.4);margin-bottom:2.5rem}
+      .contact-btns{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
+      .c-btn{display:inline-flex;align-items:center;gap:.8rem;padding:1rem 2.2rem;border-radius:8px;font-family:'Jost',sans-serif;font-size:.82rem;font-weight:500;letter-spacing:.08em;text-decoration:none;cursor:none;transition:all .35s;border:1px solid transparent}
+      .c-btn.wa{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;box-shadow:0 6px 30px rgba(37,211,102,.25)}
+      .c-btn.wa:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(37,211,102,.4)}
+      .c-btn.mail{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--deep);font-weight:600;box-shadow:0 6px 30px rgba(201,169,110,.25)}
+      .c-btn.mail:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,169,110,.4)}
+      .c-btn.phone{background:transparent;border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.7)}
+      .c-btn.phone:hover{border-color:var(--sky);color:var(--sky);background:rgba(56,189,248,.06)}
+      .c-btn .c-icon{font-size:1.2rem}
+
+      /* NEWSLETTER */
+      .nl{padding:5rem 4rem;position:relative;z-index:2;text-align:center}
+      .nl h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:600;background:linear-gradient(135deg,var(--gold),var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.5rem}
+      .nl p{font-size:.85rem;font-weight:200;color:rgba(255,255,255,.35);margin-bottom:2rem}
+      .nl-form{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+      .nl-inp{padding:.8rem 1.4rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:4px;color:#fff;font-family:'Jost',sans-serif;font-size:.85rem;width:280px;outline:none;transition:all .3s}
+      .nl-inp:focus{border-color:var(--gold);background:rgba(255,255,255,.08)}
+      .nl-inp::placeholder{color:rgba(255,255,255,.2)}
+      .nl-btn{padding:.8rem 1.8rem;background:linear-gradient(135deg,var(--gold),var(--c1));color:var(--deep);font-family:'Cinzel',serif;font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:none;border-radius:4px;cursor:none;transition:all .3s}
+      .nl-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,169,110,.35)}
+
+      /* ══════════════ SHOP PAGE ══════════════ */
+      #pg-shop{padding:7rem 4rem 4rem;min-height:100vh}
+      .shop-hdr{margin-bottom:2.5rem}
+      .filter-bar{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem}
+      .f-btn{padding:.45rem 1.2rem;border-radius:22px;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4);cursor:none;transition:all .3s;background:transparent}
+      .f-btn.on{background:linear-gradient(135deg,var(--gold),var(--c1));color:var(--deep);border-color:transparent;font-weight:700}
+      .f-btn:hover:not(.on){border-color:rgba(201,169,110,.3);color:var(--gold)}
+      .shop-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;font-size:.75rem;color:rgba(255,255,255,.3)}
+      .shop-meta b{color:var(--gold)}
+      .shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.4rem}
+      .sh-card{border-radius:12px;overflow:hidden;cursor:none;position:relative;border:1px solid rgba(255,255,255,.05);transition:transform .45s,box-shadow .45s}
+      .sh-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+      .sh-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:brightness(.8);transition:filter .4s,transform .5s}
+      .sh-card:hover .sh-img{filter:brightness(.65);transform:scale(1.04)}
+      .sh-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,8,15,.92) 0%,transparent 55%)}
+      .sh-info{position:absolute;bottom:0;left:0;right:0;padding:1.2rem}
+      .sh-cat{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.2rem}
+      .sh-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;margin-bottom:.2rem}
+      .sh-price{font-size:.78rem;font-weight:200;color:rgba(255,255,255,.45)}.sh-price b{color:var(--gold)}
+      .sh-new{position:absolute;top:.8rem;left:.8rem;padding:.22rem .7rem;border-radius:20px;font-size:.57rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+      .sh-acts{position:absolute;top:.8rem;right:.8rem;display:flex;flex-direction:column;gap:.4rem}
+      .sh-act{width:32px;height:32px;border-radius:50%;background:rgba(6,8,15,.55);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:none;font-size:.8rem;transition:all .3s;opacity:0;transform:translateX(8px)}
+      .sh-card:hover .sh-act{opacity:1;transform:none}
+      .sh-card:hover .sh-act:nth-child(2){transition-delay:.06s}
+      .sh-act:hover{background:rgba(201,169,110,.25);border-color:var(--gold)}
+
+      /* ══════════════ CART PAGE ══════════════ */
+      #pg-cart{padding:7rem 4rem 4rem;min-height:100vh}
+      .cart-layout{display:grid;grid-template-columns:1fr 340px;gap:3rem;align-items:start}
+      .cart-empty-box{text-align:center;padding:5rem 2rem}
+      .c-empty-ico{font-size:5rem;margin-bottom:1rem;display:block;opacity:.3}
+      .c-empty-h{font-family:'Cormorant Garamond',serif;font-size:2rem;color:rgba(255,255,255,.4);margin-bottom:.5rem}
+      .c-empty-p{font-size:.82rem;color:rgba(255,255,255,.25);margin-bottom:2rem}
+      .c-item{display:grid;grid-template-columns:90px 1fr auto;gap:1.2rem;align-items:center;padding:1.2rem;border-radius:12px;border:1px solid rgba(255,255,255,.05);margin-bottom:1rem;background:rgba(255,255,255,.02);transition:border-color .3s}
+      .c-item:hover{border-color:rgba(201,169,110,.15)}
+      .c-thumb{width:90px;height:90px;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,.05)}
+      .c-iname{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;margin-bottom:.2rem}
+      .c-ivar{font-size:.7rem;color:rgba(255,255,255,.3);letter-spacing:.06em}
+      .c-iprice{color:var(--gold);font-weight:600;font-size:.95rem;margin-top:.4rem}
+      .c-qty{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+      .q-btn{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:transparent;color:#fff;cursor:none;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .3s}
+      .q-btn:hover{border-color:var(--gold);color:var(--gold)}
+      .q-val{font-size:.82rem;min-width:18px;text-align:center}
+      .c-remove{background:none;border:none;color:rgba(255,255,255,.2);cursor:none;font-size:1rem;padding:.4rem;transition:color .3s}
+      .c-remove:hover{color:#ff5078}
+      .cart-sum{border-radius:16px;border:1px solid rgba(201,169,110,.12);background:rgba(255,255,255,.02);padding:2rem;position:sticky;top:6rem}
+      .sum-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:1.5rem}
+      .sum-row{display:flex;justify-content:space-between;font-size:.82rem;color:rgba(255,255,255,.45);margin-bottom:.65rem}
+      .sum-row.tot{font-size:.95rem;font-weight:500;color:#fff;border-top:1px solid rgba(255,255,255,.07);padding-top:.8rem;margin-top:.4rem}
+      .sum-row.tot span:last-child{color:var(--gold)}
+      .promo-row{display:flex;gap:.5rem;margin:1.2rem 0}
+      .pr-inp{flex:1;padding:.65rem 1rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:6px;color:#fff;font-size:.78rem;outline:none;transition:border-color .3s}
+      .pr-inp:focus{border-color:var(--gold)}
+      .pr-inp::placeholder{color:rgba(255,255,255,.18)}
+      .pr-btn{padding:.65rem 1rem;background:rgba(201,169,110,.12);border:1px solid rgba(201,169,110,.2);color:var(--gold);border-radius:6px;font-size:.68rem;cursor:none;transition:all .3s}
+      .pr-btn:hover{background:rgba(201,169,110,.22)}
+      .checkout-btn{display:block;width:100%;padding:1rem;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--c1));color:var(--deep);font-family:'Cinzel',serif;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:none;border-radius:8px;cursor:none;margin-top:1.2rem;transition:all .35s;box-shadow:0 6px 28px rgba(201,169,110,.2)}
+      .checkout-btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,169,110,.35)}
+      .ssl-note{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.8rem;font-size:.62rem;color:rgba(255,255,255,.2);letter-spacing:.08em}
+
+      /* ══════════════ PAYMENT PAGE ══════════════ */
+      #pg-pay{padding:7rem 4rem 4rem;min-height:100vh}
+      .pay-layout{display:grid;grid-template-columns:1fr 360px;gap:3rem;align-items:start}
+      .pay-block{border-radius:14px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);padding:2.2rem;margin-bottom:1.5rem}
+      .pb-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;margin-bottom:1.5rem;padding-bottom:.8rem;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:.8rem}
+      .pb-num{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--c1));color:var(--deep);font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+      .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
+      .form-full{grid-column:1/-1}
+      .fg{display:flex;flex-direction:column;gap:.4rem}
+      .fl{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+      .fi{padding:.75rem 1rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:8px;color:#fff;font-family:'Jost',sans-serif;font-size:.85rem;outline:none;transition:all .3s;width:100%}
+      .fi:focus{border-color:var(--gold);background:rgba(255,255,255,.07)}
+      .fi::placeholder{color:rgba(255,255,255,.18)}
+
+      /* OPay payment methods */
+      .pay-methods{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.5rem}
+      .pm{padding:.6rem 1.2rem;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);cursor:none;font-size:.72rem;color:rgba(255,255,255,.4);transition:all .3s;display:flex;align-items:center;gap:.5rem}
+      .pm.on{border-color:var(--gold);color:var(--gold);background:rgba(201,169,110,.07)}
+      .pm:hover:not(.on){border-color:rgba(201,169,110,.2);color:rgba(255,255,255,.7)}
+
+      /* OPay transfer details */
+      .opay-box{border-radius:12px;border:2px solid rgba(201,169,110,.25);background:rgba(201,169,110,.05);padding:1.5rem;margin-bottom:1.5rem}
+      .opay-title{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+      .opay-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+      .opay-row:last-child{border:none}
+      .opay-lbl{font-size:.72rem;color:rgba(255,255,255,.35);letter-spacing:.06em}
+      .opay-val{font-size:.9rem;font-weight:500;color:#fff}
+      .opay-val.highlight{color:var(--gold);font-weight:700;font-size:1rem}
+      .copy-btn{padding:.3rem .7rem;border-radius:4px;background:rgba(201,169,110,.12);border:1px solid rgba(201,169,110,.2);color:var(--gold);font-size:.6rem;cursor:none;transition:all .3s}
+      .copy-btn:hover{background:rgba(201,169,110,.22)}
+      .upload-area{border:2px dashed rgba(255,255,255,.1);border-radius:10px;padding:2rem;text-align:center;transition:all .3s;cursor:none;margin-bottom:1rem}
+      .upload-area:hover,.upload-area.drag{border-color:var(--gold);background:rgba(201,169,110,.04)}
+      .upload-ico{font-size:2rem;margin-bottom:.5rem;display:block}
+      .upload-txt{font-size:.82rem;color:rgba(255,255,255,.4);margin-bottom:.5rem}
+      .upload-txt b{color:var(--gold)}
+      .upload-hint{font-size:.68rem;color:rgba(255,255,255,.2)}
+      .upload-preview{display:none;margin-top:1rem;border-radius:8px;overflow:hidden}
+      .upload-preview img{width:100%;max-height:200px;object-fit:cover;border-radius:8px}
+      .upload-preview .up-name{font-size:.72rem;color:rgba(255,255,255,.4);margin-top:.4rem}
+      #fileInput{display:none}
+      .pay-btn{display:block;width:100%;padding:1.1rem;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-family:'Cinzel',serif;font-size:.75rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;border:none;border-radius:8px;cursor:none;transition:all .35s;box-shadow:0 6px 28px rgba(37,211,102,.2);margin-top:.5rem;opacity:.5;pointer-events:none}
+      .pay-btn.ready{opacity:1;pointer-events:all}
+      .pay-btn.ready:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(37,211,102,.35)}
+      .pay-note{font-size:.7rem;color:rgba(255,255,255,.25);text-align:center;margin-top:.8rem;line-height:1.6}
+
+      /* Pay summary side */
+      .pay-sum{border-radius:16px;border:1px solid rgba(201,169,110,.12);background:rgba(255,255,255,.02);padding:2rem;position:sticky;top:6rem}
+      .ps-items{margin-bottom:1.5rem}
+      .ps-item{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+      .ps-thumb{width:50px;height:50px;border-radius:6px;object-fit:cover;border:1px solid rgba(255,255,255,.05)}
+      .ps-info{flex:1}
+      .ps-iname{font-size:.8rem;font-weight:500;line-height:1.3}
+      .ps-ivar{font-size:.65rem;color:rgba(255,255,255,.25)}
+      .ps-iprice{font-size:.82rem;color:var(--gold);font-weight:600;white-space:nowrap}
+      .ps-rows{border-top:1px solid rgba(255,255,255,.06);padding-top:1rem}
+      .ps-row{display:flex;justify-content:space-between;font-size:.8rem;color:rgba(255,255,255,.4);margin-bottom:.55rem}
+      .ps-row.tot{font-size:.95rem;font-weight:600;color:#fff;border-top:1px solid rgba(255,255,255,.06);padding-top:.7rem;margin-top:.3rem}
+      .ps-row.tot span:last-child{color:var(--gold);font-size:1.1rem}
+      .wa-help{display:flex;align-items:center;gap:.7rem;padding:1rem;border-radius:8px;background:rgba(37,211,102,.06);border:1px solid rgba(37,211,102,.15);margin-top:1rem;cursor:none;text-decoration:none;transition:all .3s}
+      .wa-help:hover{background:rgba(37,211,102,.1);border-color:rgba(37,211,102,.3)}
+      .wa-ico{font-size:1.4rem}
+      .wa-txt{font-size:.72rem;color:rgba(255,255,255,.55);line-height:1.4}
+      .wa-txt b{color:#25d366;display:block;font-size:.78rem}
+
+      /* ══════════════ SUCCESS MODAL ══════════════ */
+      #successModal{position:fixed;inset:0;z-index:9995;display:flex;align-items:center;justify-content:center;background:rgba(6,8,15,.85);backdrop-filter:blur(20px);opacity:0;visibility:hidden;transition:all .4s}
+      #successModal.show{opacity:1;visibility:visible}
+      .modal-box{background:linear-gradient(145deg,#0d1018,#141620);border:1px solid rgba(201,169,110,.2);border-radius:20px;padding:3rem;max-width:480px;width:90%;text-align:center;transform:scale(.9);transition:transform .4s;box-shadow:0 40px 100px rgba(0,0,0,.7)}
+      #successModal.show .modal-box{transform:scale(1)}
+      .modal-icon{font-size:4rem;margin-bottom:1.2rem;display:block;animation:bounceIn .6s .2s both}
+      .modal-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;margin-bottom:.5rem;background:linear-gradient(135deg,var(--gold),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+      .modal-sub{font-size:.88rem;font-weight:200;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:2rem}
+      .modal-sub b{color:var(--gold)}
+      .modal-wa{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.9rem 2rem;border-radius:8px;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;font-size:.78rem;font-weight:500;text-decoration:none;cursor:none;margin-bottom:1rem;transition:all .3s}
+      .modal-wa:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,211,102,.3)}
+      .modal-home{padding:.8rem 2rem;border-radius:8px;border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);background:transparent;font-family:'Jost',sans-serif;font-size:.78rem;cursor:none;transition:all .3s}
+      .modal-home:hover{border-color:var(--gold);color:var(--gold)}
+      @keyframes bounceIn{0%{transform:scale(.3);opacity:0}50%{transform:scale(1.1)}70%{transform:scale(.95)}100%{transform:scale(1);opacity:1}}
+
+      /* ══════════════ ABOUT PAGE ══════════════ */
+      #pg-about{padding:7rem 4rem 4rem;min-height:100vh}
+      .about-hero-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-bottom:6rem}
+      .about-img-frame{border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/5}
+      .about-big-img{width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(1.1)}
+      .about-img-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(6,8,15,.7))}
+      .about-img-label{position:absolute;bottom:2rem;left:2rem;right:2rem;font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;color:rgba(255,255,255,.85)}
+      .about-stats-row{display:flex;gap:3rem;margin:2.5rem 0}
+      .a-stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:700;background:linear-gradient(135deg,var(--gold),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+      .a-stat-lbl{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:.2rem}
+      .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+      .val-card{border-radius:14px;padding:2rem;border:1px solid rgba(255,255,255,.05);background:rgba(255,255,255,.02);transition:all .4s}
+      .val-card:hover{border-color:rgba(201,169,110,.2);transform:translateY(-5px)}
+      .val-ico{font-size:2rem;margin-bottom:.8rem;display:block}
+      .val-title{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;margin-bottom:.4rem;color:var(--gold2)}
+      .val-desc{font-size:.78rem;font-weight:200;color:rgba(255,255,255,.38);line-height:1.65}
+
+      /* ══════════════ FOOTER ══════════════ */
+      footer{background:rgba(0,0,0,.5);border-top:1px solid rgba(255,255,255,.04);padding:5rem 4rem 2rem;position:relative;z-index:2}
+      .ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin-bottom:4rem}
+      .ft-logo{font-family:'Cinzel',serif;font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,var(--gold),var(--gold2),var(--c1));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.3rem}
+      .ft-arabic{font-family:'Noto Naskh Arabic',serif;font-size:1.2rem;color:var(--gold);opacity:.6;margin-bottom:.8rem}
+      .ft-desc{font-size:.78rem;font-weight:200;color:rgba(255,255,255,.28);line-height:1.85;max-width:250px;margin-bottom:1.5rem}
+      .ft-social{display:flex;gap:.6rem}
+      .ft-soc{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:.85rem;color:rgba(255,255,255,.25);text-decoration:none;transition:all .3s;cursor:none}
+      .ft-soc:hover{border-color:var(--gold);color:var(--gold)}
+      .ft-col-h{font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;font-weight:500}
+      .ft-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+      .ft-links a{font-size:.78rem;font-weight:200;color:rgba(255,255,255,.28);text-decoration:none;transition:color .3s;cursor:none}
+      .ft-links a:hover{color:rgba(255,255,255,.65)}
+      .ft-bottom{padding-top:2rem;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+      .ft-copy{font-size:.68rem;color:rgba(255,255,255,.18);letter-spacing:.04em}
+      .ft-badges{display:flex;gap:.5rem}
+      .ft-badge{padding:.3rem .8rem;border-radius:4px;font-size:.57rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.06);color:rgba(255,255,255,.18)}
+
+      /* ══════════════ MOBILE MENU ══════════════ */
+      .mob-menu{position:fixed;top:0;right:-100%;width:75%;max-width:280px;height:100vh;z-index:2000;background:rgba(6,8,15,.97);backdrop-filter:blur(28px);border-left:1px solid rgba(255,255,255,.06);padding:5rem 2rem 2rem;transition:right .45s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;gap:1.2rem}
+      .mob-menu.open{right:0}
+      .mob-menu a{font-family:'Cinzel',serif;font-size:.92rem;letter-spacing:.1em;color:rgba(255,255,255,.55);text-decoration:none;transition:color .3s;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:1rem;cursor:none}
+      .mob-menu a:hover{color:var(--gold)}
+      .mob-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:rgba(255,255,255,.3);font-size:1.4rem;cursor:none}
+      .mob-ov{position:fixed;inset:0;z-index:1999;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:all .3s}
+      .mob-ov.open{opacity:1;visibility:visible}
+
+      /* ══════════════ TOAST ══════════════ */
+      #toast{position:fixed;bottom:2rem;right:2rem;z-index:9990;transform:translateY(80px);opacity:0;transition:all .4s cubic-bezier(.22,1,.36,1)}
+      #toast.show{transform:none;opacity:1}
+      .toast-inner{padding:.9rem 1.4rem;border-radius:12px;background:rgba(13,16,24,.97);border:1px solid rgba(201,169,110,.22);backdrop-filter:blur(20px);display:flex;align-items:center;gap:.8rem;min-width:240px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+      .t-icon{font-size:1.3rem}
+      .t-body b{display:block;font-size:.82rem;font-weight:600;color:var(--gold)}
+      .t-body span{font-size:.75rem;color:rgba(255,255,255,.5)}
+
+      /* ══════════════ REVEAL ══════════════ */
+      .rv{opacity:0;transform:translateY(28px);transition:opacity .75s,transform .75s cubic-bezier(.22,1,.36,1)}
+      .rv.vis{opacity:1;transform:none}
+      .rv-l{opacity:0;transform:translateX(-28px);transition:opacity .75s,transform .75s cubic-bezier(.22,1,.36,1)}
+      .rv-l.vis{opacity:1;transform:none}
+      .rv-r{opacity:0;transform:translateX(28px);transition:opacity .75s,transform .75s cubic-bezier(.22,1,.36,1)}
+      .rv-r.vis{opacity:1;transform:none}
+
+      /* ══════════════ RESPONSIVE ══════════════ */
+      @media(max-width:1100px){
+        nav{padding:1.1rem 2rem}
+        .featured,.styles-sec,.series-sec,.testi-sec,.contact-strip,.nl{padding:4rem 2rem}
+        #pg-shop,#pg-cart,#pg-pay,#pg-about{padding:6rem 2rem 3rem}
+        .feat-grid{grid-template-columns:1fr 1fr}.feat-card.tall{grid-row:auto}
+        .cart-layout,.pay-layout{grid-template-columns:1fr}
+        .ft-grid{grid-template-columns:1fr 1fr;gap:2.5rem}
+        .about-hero-layout{grid-template-columns:1fr}
+        .about-img-frame{display:none}
+        .values-grid{grid-template-columns:1fr 1fr}
+        .testi-grid{grid-template-columns:1fr 1fr}
+      }
+      @media(max-width:900px){
+        .n-links{display:none}.hamburger{display:flex}
+        .styles-grid{grid-template-columns:repeat(2,1fr)}
+        .s-content.on{grid-template-columns:repeat(2,1fr)}
+        .testi-grid{grid-template-columns:1fr}
+        .values-grid{grid-template-columns:1fr}
+      }
+      @media(max-width:600px){
+        .feat-grid{grid-template-columns:1fr}
+        .styles-grid{grid-template-columns:1fr 1fr}
+        .shop-grid{grid-template-columns:repeat(2,1fr)}
+        .s-content.on{grid-template-columns:1fr}
+        .form-grid{grid-template-columns:1fr}
+        .ft-grid{grid-template-columns:1fr}
+        .about-stats-row{gap:1.5rem;flex-wrap:wrap}
+      }
+    </style>
+  </head>
+  <body>
+    <!-- CURSOR -->
+    <div id="cur-dot"></div>
+    <div id="cur-ring"></div>
+
+    <!-- PAGE WIPE -->
+    <div id="wipe"></div>
+
+    <!-- LOADER -->
+    <div id="loader">
+      <div class="ld-arabic">نور</div>
+      <div class="ld-bar"><div class="ld-fill"></div></div>
+      <div class="ld-label">Loading Your Luxury Experience</div>
+    </div>
+
+    <!-- BG CANVAS -->
+    <canvas id="bgCv"></canvas>
+
+    <!-- TOAST -->
+    <div id="toast">
+      <div class="toast-inner">
+        <span class="t-icon" id="tIco">✨</span>
+        <div class="t-body">
+          <b id="tTitle">Done</b><span id="tMsg">Item added</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div id="successModal">
+      <div class="modal-box">
+        <span class="modal-icon">🎉</span>
+        <div class="modal-title">Order Confirmed!</div>
+        <div class="modal-sub">
+          JazakAllahu Khayran! Your payment receipt has been received.<br />
+          We'll review and confirm your order within <b>30 minutes</b>.<br />
+          You'll receive a confirmation on WhatsApp shortly.
+        </div>
+        <a
+          href="https://wa.me/2347036504467?text=Assalamu%20Alaykum!%20I%20just%20completed%20my%20order%20on%20NOOR%20Atelier.%20Here%20is%20my%20payment%20receipt."
+          target="_blank"
+          class="modal-wa"
+        >
+          <span>📲</span> Track Order on WhatsApp
+        </a>
+        <button class="modal-home" onclick="closeSuccess()">
+          Back to Home
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE OVERLAY -->
+    <div class="mob-ov" id="mobOv" onclick="closeMob()"></div>
+
+    <!-- MOBILE MENU -->
+    <div class="mob-menu" id="mobMenu">
+      <button class="mob-close" onclick="closeMob()">✕</button>
+      <a
+        onclick="
+          go('home');
+          closeMob();
+        "
+        >Home</a
+      >
+      <a
+        onclick="
+          go('shop');
+          closeMob();
+        "
+        >Shop</a
+      >
+      <a
+        onclick="
+          go('about');
+          closeMob();
+        "
+        >Our Story</a
+      >
+      <a
+        onclick="
+          go('cart');
+          closeMob();
+        "
+        >Cart</a
+      >
+      <a href="https://wa.me/2347036504467" target="_blank">WhatsApp Us</a>
+    </div>
+
+    <!-- NAV -->
+    <nav id="nav">
+      <a class="n-logo" onclick="go('home')">NOOR</a>
+      <ul class="n-links">
+        <li><a onclick="go('home')">Home</a></li>
+        <li><a onclick="go('shop')">Shop</a></li>
+        <li><a onclick="go('about')">Our Story</a></li>
+        <li>
+          <a href="https://wa.me/2347036504467" target="_blank">Contact</a>
+        </li>
+      </ul>
+      <div class="n-right">
+        <button class="n-btn" onclick="go('shop')" title="Search">🔍</button>
+        <button class="n-btn" title="Wishlist">🤍</button>
+        <button class="n-btn" onclick="go('cart')" title="Cart">
+          🛍️<span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="hamburger" onclick="openMob()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ═══════════════ HOME ═══════════════ -->
+    <div class="pg active" id="pg-home">
+      <!-- HERO -->
+      <div id="hero">
+        <div class="hero-bg">
+          <img
+            src="https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=1600&q=80"
+            alt="Hijab Hero"
+            loading="eager"
+          />
+        </div>
+        <div class="hero-gradient"></div>
+        <div class="hero-color-overlay"></div>
+        <div class="hero-content">
+          <div class="h-arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="h-eyebrow">
+            The World's Most Luxurious Hijab Atelier · Est. 2016
+          </div>
+          <h1 class="h-title">
+            <span class="t1">Wrapped in</span>
+            <span class="t2">Divine Grace</span>
+            <span class="t3">Modest · Elegant · Timeless</span>
+          </h1>
+          <p class="h-sub">
+            Handcrafted hijabs for the radiant Muslim woman — where every thread
+            carries intention, and every design whispers of beauty and faith.
+          </p>
+          <div class="h-btns">
+            <a class="btn-glow gold" onclick="go('shop')"
+              ><span>🛍️</span><span>Shop the Collection</span></a
+            >
+            <a class="btn-glow outline" onclick="go('about')">Our Story</a>
+          </div>
+        </div>
+        <div class="hero-scroll">
+          <div class="scroll-line"></div>
+          <div class="scroll-txt">Scroll</div>
+        </div>
+      </div>
+
+      <!-- MARQUEE -->
+      <div class="mq-wrap">
+        <div class="mq-inner">
+          <span class="mq-item" style="color: #e8c97a"
+            >✦ Premium Silk <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #ff9abd"
+            >✦ Jersey Collection <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #7de8ff"
+            >✦ Chiffon Luxury <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #b794f4"
+            >✦ Printed Designs <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #7effbb"
+            >✦ Free Worldwide Shipping <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #e8c97a"
+            >✦ Modest Elegance <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #ff9abd"
+            >✦ New Arrivals <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #7de8ff"
+            >✦ Ethically Made <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #e8c97a"
+            >✦ Premium Silk <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #ff9abd"
+            >✦ Jersey Collection <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #7de8ff"
+            >✦ Chiffon Luxury <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #b794f4"
+            >✦ Printed Designs <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #7effbb"
+            >✦ Free Worldwide Shipping <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #e8c97a"
+            >✦ Modest Elegance <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #ff9abd"
+            >✦ New Arrivals <span class="mq-dot"></span
+          ></span>
+          <span class="mq-item" style="color: #7de8ff"
+            >✦ Ethically Made <span class="mq-dot"></span
+          ></span>
+        </div>
+      </div>
+
+      <!-- FEATURED COLLECTIONS -->
+      <div class="featured">
+        <div class="rv">
+          <div class="sec-eyebrow" style="color: var(--gold)">
+            Featured Collections
+          </div>
+          <h2 class="sec-h2">Our Most <em>Beloved</em> Pieces</h2>
+          <p class="sec-sub">
+            Curated with devotion — each piece tells a story of faith, elegance,
+            and the radiant Muslim woman who wears it.
+          </p>
+        </div>
+        <div class="feat-grid rv">
+          <div class="feat-card tall">
+            <img
+              class="feat-img"
+              src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=800&q=80"
+              alt="Silk Hijab"
+            />
+            <div class="feat-overlay"></div>
+            <div class="feat-badge">Bestseller</div>
+            <button
+              class="feat-cta"
+              onclick="
+                addCart(
+                  'Al-Noor Silk Hijab',
+                  '₦12,500',
+                  'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=200&q=60',
+                )
+              "
+            >
+              + Add to Cart
+            </button>
+            <div class="feat-body">
+              <div class="feat-cat">Silk Series</div>
+              <div class="feat-name">Al-Noor Silk Hijab</div>
+              <div class="feat-price">From <strong>₦12,500</strong></div>
+            </div>
+          </div>
+
+          <div class="feat-card">
+            <img
+              class="feat-img"
+              src="https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=600&q=80"
+              alt="Jersey Hijab"
+            />
+            <div class="feat-overlay"></div>
+            <div class="feat-badge">New</div>
+            <button
+              class="feat-cta"
+              onclick="
+                addCart(
+                  'Hajar Jersey Rose',
+                  '₦7,200',
+                  'https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=200&q=60',
+                )
+              "
+            >
+              + Add to Cart
+            </button>
+            <div class="feat-body">
+              <div class="feat-cat">Jersey Collection</div>
+              <div class="feat-name">Hajar Jersey Rose</div>
+              <div class="feat-price">From <strong>₦7,200</strong></div>
+            </div>
+          </div>
+
+          <div class="feat-card">
+            <img
+              class="feat-img"
+              src="https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=600&q=80"
+              alt="Chiffon Hijab"
+            />
+            <div class="feat-overlay"></div>
+            <div class="feat-badge">Limited</div>
+            <button
+              class="feat-cta"
+              onclick="
+                addCart(
+                  'Maryam Chiffon',
+                  '₦9,800',
+                  'https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=200&q=60',
+                )
+              "
+            >
+              + Add to Cart
+            </button>
+            <div class="feat-body">
+              <div class="feat-cat">Chiffon Luxury</div>
+              <div class="feat-name">Maryam Chiffon</div>
+              <div class="feat-price">From <strong>₦9,800</strong></div>
+            </div>
+          </div>
+
+          <div class="feat-card">
+            <img
+              class="feat-img"
+              src="https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=600&q=80"
+              alt="Printed Hijab"
+            />
+            <div class="feat-overlay"></div>
+            <button
+              class="feat-cta"
+              onclick="
+                addCart(
+                  'Zainab Printed Wrap',
+                  '₦8,500',
+                  'https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=200&q=60',
+                )
+              "
+            >
+              + Add to Cart
+            </button>
+            <div class="feat-body">
+              <div class="feat-cat">Printed Design</div>
+              <div class="feat-name">Zainab Printed Wrap</div>
+              <div class="feat-price">From <strong>₦8,500</strong></div>
+            </div>
+          </div>
+
+          <div class="feat-card">
+            <img
+              class="feat-img"
+              src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=600&q=80"
+              alt="Luxury Hijab"
+            />
+            <div class="feat-overlay"></div>
+            <div class="feat-badge">Premium</div>
+            <button
+              class="feat-cta"
+              onclick="
+                addCart(
+                  'Khadijah Luxury Silk',
+                  '₦18,000',
+                  'https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=200&q=60',
+                )
+              "
+            >
+              + Add to Cart
+            </button>
+            <div class="feat-body">
+              <div class="feat-cat">Luxury Line</div>
+              <div class="feat-name">Khadijah Luxury Silk</div>
+              <div class="feat-price">From <strong>₦18,000</strong></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem" class="rv">
+          <a
+            class="btn-glow gold"
+            onclick="go('shop')"
+            style="display: inline-flex"
+            >View All 24+ Styles →</a
+          >
+        </div>
+      </div>
+
+      <!-- HIJAB STYLES TYPES -->
+      <div class="styles-sec">
+        <div class="rv" style="text-align: center">
+          <div
+            class="sec-eyebrow"
+            style="color: var(--c1); justify-content: center; display: flex"
+          >
+            Hijab Styles
+          </div>
+          <h2 class="sec-h2" style="text-align: center">
+            Find Your <em>Perfect Style</em>
+          </h2>
+          <p
+            class="sec-sub"
+            style="margin: 0 auto 0; text-align: center; max-width: 500px"
+          >
+            8 styles for every occasion, personality, and preference
+          </p>
+        </div>
+        <div class="styles-grid">
+          <div class="style-card rv">
+            <img
+              class="style-img"
+              src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=400&q=75"
+              alt="Classic Wrap"
+            />
+            <div class="style-info">
+              <span
+                class="style-tag"
+                style="
+                  background: rgba(201, 169, 110, 0.2);
+                  color: var(--gold);
+                  border: 1px solid rgba(201, 169, 110, 0.3);
+                "
+                >Everyday</span
+              >
+              <div class="style-name">Classic Wrap</div>
+              <div class="style-desc">
+                Timeless rectangular wrap — effortless elegance for daily wear.
+              </div>
+            </div>
+          </div>
+          <div class="style-card rv">
+            <img
+              class="style-img"
+              src="https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=400&q=75"
+              alt="Shayla"
+            />
+            <div class="style-info">
+              <span
+                class="style-tag"
+                style="
+                  background: rgba(255, 107, 157, 0.15);
+                  color: #ff9abd;
+                  border: 1px solid rgba(255, 107, 157, 0.25);
+                "
+                >Traditional</span
+              >
+              <div class="style-name">Shayla</div>
+              <div class="style-desc">
+                Long rectangular scarf — favoured across the Gulf for its
+                graceful drape.
+              </div>
+            </div>
+          </div>
+          <div class="style-card rv">
+            <img
+              class="style-img"
+              src="https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=400&q=75"
+              alt="Al-Amira"
+            />
+            <div class="style-info">
+              <span
+                class="style-tag"
+                style="
+                  background: rgba(56, 189, 248, 0.1);
+                  color: #7de8ff;
+                  border: 1px solid rgba(56, 189, 248, 0.2);
+                "
+                >Easy Wear</span
+              >
+              <div class="style-name">Al-Amira</div>
+              <div class="style-desc">
+                Two-piece set — perfect for active sisters on the go.
+              </div>
+            </div>
+          </div>
+          <div class="style-card rv">
+            <img
+              class="style-img"
+              src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=400&q=75"
+              alt="Khimar"
+            />
+            <div class="style-info">
+              <span
+                class="style-tag"
+                style="
+                  background: rgba(139, 92, 246, 0.15);
+                  color: #c4b5fd;
+                  border: 1px solid rgba(139, 92, 246, 0.25);
+                "
+                >Formal</span
+              >
+              <div class="style-name">Khimar</div>
+              <div class="style-desc">
+                Cape-like drape covering head and chest — beautifully modest.
+              </div>
+            </div>
+          </div>
+          <div class="style-card rv">
+            <img
+              class="style-img"
+              src="https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=400&q=75"
+              alt="Turban Style"
+            />
+            <div class="style-info">
+              <span
+                class="style-tag"
+                style="
+                  background: rgba(0, 255, 179, 0.08);
+                  color: #7effbb;
+                  border: 1px solid rgba(0, 255, 179, 0.15);
+                "
+                >Trendy</span
+              >
+              <div class="style-name">Turban Style</div>
+              <div class="style-desc">
+                Fashion-forward turban wrap — bold, contemporary, and stunning.
+              </div>
+            </div>
+          </div>
+          <div class="style-card rv">
+            <img
+              class="style-img"
+              src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=400&q=75"
+              alt="Square Scarf"
+              style="object-position: right"
+            />
+            <div class="style-info">
+              <span
+                class="style-tag"
+                style="
+                  background: rgba(232, 115, 138, 0.12);
+                  color: #f9a8b9;
+                  border: 1px solid rgba(232, 115, 138, 0.2);
+                "
+                >Chic</span
+              >
+              <div class="style-name">Square Scarf</div>
+              <div class="style-desc">
+                Folded diagonally — infinitely versatile with a chic European
+                influence.
+              </div>
+            </div>
+          </div>
+          <div class="style-card rv">
+            <img
+              class="style-img"
+              src="https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=400&q=75"
+              alt="Ninja Underscarf"
+              style="object-position: bottom"
+            />
+            <div class="style-info">
+              <span
+                class="style-tag"
+                style="
+                  background: rgba(212, 175, 55, 0.1);
+                  color: #ffe066;
+                  border: 1px solid rgba(212, 175, 55, 0.2);
+                "
+                >Essential</span
+              >
+              <div class="style-name">Ninja Underscarf</div>
+              <div class="style-desc">
+                Form-fitting base — the essential foundation for any hijab
+                style.
+              </div>
+            </div>
+          </div>
+          <div class="style-card rv">
+            <img
+              class="style-img"
+              src="https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=400&q=75"
+              alt="Pashmina"
+              style="object-position: top"
+            />
+            <div class="style-info">
+              <span
+                class="style-tag"
+                style="
+                  background: rgba(201, 169, 110, 0.15);
+                  color: var(--gold2);
+                  border: 1px solid rgba(201, 169, 110, 0.25);
+                "
+                >Luxury</span
+              >
+              <div class="style-name">Pashmina</div>
+              <div class="style-desc">
+                Oversized cashmere-soft luxury wrap — ultimate winter elegance.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERIES -->
+      <div class="series-sec">
+        <div class="rv">
+          <div class="sec-eyebrow" style="color: var(--teal)">
+            Signature Series
+          </div>
+          <h2 class="sec-h2">Collections by <em>Series</em></h2>
+          <p class="sec-sub">
+            Six curated series — each with its own mood, palette, and world.
+          </p>
+        </div>
+        <div class="s-tabs rv">
+          <button class="s-tab on" onclick="switchS('royal', this)">
+            👑 Royal
+          </button>
+          <button class="s-tab" onclick="switchS('bloom', this)">
+            🌸 Bloom
+          </button>
+          <button class="s-tab" onclick="switchS('ocean', this)">
+            🌊 Ocean
+          </button>
+          <button class="s-tab" onclick="switchS('earth', this)">
+            🌿 Earth
+          </button>
+          <button class="s-tab" onclick="switchS('celestial', this)">
+            🌙 Celestial
+          </button>
+          <button class="s-tab" onclick="switchS('fire', this)">🔥 Fire</button>
+        </div>
+
+        <div class="s-content on" id="s-royal">
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=500&q=75"
+              alt="Royal Amethyst Silk"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Royal Amethyst Silk',
+                  '₦22,000',
+                  'https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Royal Series</div>
+              <div class="s-name">Royal Amethyst Silk</div>
+              <div class="s-price">From <b>₦22,000</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75"
+              alt="Gold Crown Chiffon"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Gold Crown Chiffon',
+                  '₦19,500',
+                  'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Royal Series</div>
+              <div class="s-name">Gold Crown Chiffon</div>
+              <div class="s-price">From <b>₦19,500</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=500&q=75"
+              alt="Empress Velvet"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Empress Velvet Wrap',
+                  '₦25,000',
+                  'https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Royal Series</div>
+              <div class="s-name">Empress Velvet Wrap</div>
+              <div class="s-price">From <b>₦25,000</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-content" id="s-bloom">
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=500&q=75"
+              alt="Cherry Blossom"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Cherry Blossom Silk',
+                  '₦14,000',
+                  'https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Bloom Series</div>
+              <div class="s-name">Cherry Blossom Silk</div>
+              <div class="s-price">From <b>₦14,000</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=500&q=75"
+              alt="Rose Petal"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Rose Petal Jersey',
+                  '₦11,500',
+                  'https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Bloom Series</div>
+              <div class="s-name">Rose Petal Jersey</div>
+              <div class="s-price">From <b>₦11,500</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75"
+              alt="Hibiscus Chiffon"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Hibiscus Chiffon',
+                  '₦9,200',
+                  'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Bloom Series</div>
+              <div class="s-name">Hibiscus Chiffon</div>
+              <div class="s-price">From <b>₦9,200</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-content" id="s-ocean">
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=500&q=75"
+              alt="Ocean Mist"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Ocean Mist Chiffon',
+                  '₦13,000',
+                  'https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Ocean Series</div>
+              <div class="s-name">Ocean Mist Chiffon</div>
+              <div class="s-price">From <b>₦13,000</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=500&q=75"
+              alt="Azure Silk"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Azure Silk Wrap',
+                  '₦16,000',
+                  'https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Ocean Series</div>
+              <div class="s-name">Azure Silk Wrap</div>
+              <div class="s-price">From <b>₦16,000</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=500&q=75"
+              alt="Pearl Wave"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Pearl Wave Jersey',
+                  '₦10,500',
+                  'https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Ocean Series</div>
+              <div class="s-name">Pearl Wave Jersey</div>
+              <div class="s-price">From <b>₦10,500</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-content" id="s-earth">
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75"
+              alt="Forest Emerald"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Forest Emerald Silk',
+                  '₦15,000',
+                  'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Earth Series</div>
+              <div class="s-name">Forest Emerald Silk</div>
+              <div class="s-price">From <b>₦15,000</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=500&q=75"
+              alt="Autumn Harvest"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Autumn Harvest Wrap',
+                  '₦12,000',
+                  'https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Earth Series</div>
+              <div class="s-name">Autumn Harvest Wrap</div>
+              <div class="s-price">From <b>₦12,000</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=500&q=75"
+              alt="Sage Jersey"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Sage Whisper Jersey',
+                  '₦8,500',
+                  'https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Earth Series</div>
+              <div class="s-name">Sage Whisper Jersey</div>
+              <div class="s-price">From <b>₦8,500</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-content" id="s-celestial">
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=500&q=75"
+              alt="Moonlight Silk"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Moonlight Silk Hijab',
+                  '₦20,000',
+                  'https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Celestial Series</div>
+              <div class="s-name">Moonlight Silk Hijab</div>
+              <div class="s-price">From <b>₦20,000</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75"
+              alt="Stardust"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Stardust Chiffon',
+                  '₦17,500',
+                  'https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Celestial Series</div>
+              <div class="s-name">Stardust Chiffon</div>
+              <div class="s-price">From <b>₦17,500</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=500&q=75"
+              alt="Galaxy Wrap"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Galaxy Printed Wrap',
+                  '₦14,500',
+                  'https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Celestial Series</div>
+              <div class="s-name">Galaxy Printed Wrap</div>
+              <div class="s-price">From <b>₦14,500</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="s-content" id="s-fire">
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=500&q=75"
+              alt="Flame Crimson"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Flame Crimson Silk',
+                  '₦16,500',
+                  'https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Fire Series</div>
+              <div class="s-name">Flame Crimson Silk</div>
+              <div class="s-price">From <b>₦16,500</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=500&q=75"
+              alt="Ember Velvet"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Ember Velvet Wrap',
+                  '₦18,500',
+                  'https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Fire Series</div>
+              <div class="s-name">Ember Velvet Wrap</div>
+              <div class="s-price">From <b>₦18,500</b></div>
+            </div>
+          </div>
+          <div class="s-card">
+            <img
+              class="s-img"
+              src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=500&q=75"
+              alt="Rose Fire"
+            />
+            <div class="s-ov"></div>
+            <div class="s-wish" onclick="toggleWish(this)">🤍</div>
+            <button
+              class="s-add"
+              onclick="
+                addCart(
+                  'Rose Fire Jersey',
+                  '₦11,000',
+                  'https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=200&q=60',
+                )
+              "
+            >
+              Add to Cart
+            </button>
+            <div class="s-body">
+              <div class="s-cat">Fire Series</div>
+              <div class="s-name">Rose Fire Jersey</div>
+              <div class="s-price">From <b>₦11,000</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TESTIMONIALS -->
+      <div class="testi-sec">
+        <div class="rv" style="text-align: center">
+          <div
+            class="sec-eyebrow"
+            style="color: var(--c1); justify-content: center; display: flex"
+          >
+            Sister Reviews
+          </div>
+          <h2 class="sec-h2" style="text-align: center">
+            What Our <em>Sisters Say</em>
+          </h2>
+        </div>
+        <div class="testi-grid">
+          <div class="t-card rv">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-text">
+              "The Al-Noor Silk is unlike anything I have ever worn. It flows
+              like water, stays perfectly in place, and I receive compliments
+              every single day. SubhanAllah — truly blessed craftsmanship."
+            </div>
+            <div class="t-auth">
+              <div class="t-av-fall">🌸</div>
+              <div>
+                <div class="t-name">Aisha Muhammad</div>
+                <div class="t-loc">📍 Lagos, Nigeria</div>
+              </div>
+            </div>
+          </div>
+          <div class="t-card rv">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-text">
+              "As a new revert, discovering Noor Collection changed everything.
+              Their team helped me find my perfect style. I feel beautiful,
+              confident, and faithful all at once — Alhamdulillah."
+            </div>
+            <div class="t-auth">
+              <div class="t-av-fall">💛</div>
+              <div>
+                <div class="t-name">Sarah Johnson</div>
+                <div class="t-loc">📍 Toronto, Canada</div>
+              </div>
+            </div>
+          </div>
+          <div class="t-card rv">
+            <div class="t-stars">★★★★★</div>
+            <div class="t-text">
+              "The packaging made me cry — so beautifully presented, like a true
+              luxury gift to myself. The Maryam Chiffon is perfect for all my
+              events. Noor Collection is my forever brand."
+            </div>
+            <div class="t-auth">
+              <div class="t-av-fall">⭐</div>
+              <div>
+                <div class="t-name">Fatimah Al-Hassan</div>
+                <div class="t-loc">📍 London, UK</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT STRIP -->
+      <div class="contact-strip">
+        <div class="rv">
+          <h2>
+            Need Help?
+            <em
+              style="
+                font-style: italic;
+                background: linear-gradient(135deg, var(--gold), var(--c1));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+              "
+              >Reach Us Directly</em
+            >
+          </h2>
+          <p>
+            Our team is always ready to help you find your perfect hijab.
+            Message us on WhatsApp or email us — we reply within minutes!
+          </p>
+          <div class="contact-btns">
+            <a
+              class="c-btn wa"
+              href="https://wa.me/2347036504467?text=Assalamu%20Alaykum!%20I%20need%20help%20choosing%20a%20hijab%20from%20NOOR%20Atelier."
+              target="_blank"
+            >
+              <span class="c-icon">📲</span> WhatsApp Us Now
+            </a>
+            <a
+              class="c-btn mail"
+              href="mailto:abdurrazaqhamzah100@gmail.com?subject=Hijab%20Enquiry%20-%20NOOR%20Atelier&body=Assalamu%20Alaykum!%20I%20would%20like%20to%20enquire%20about..."
+            >
+              <span class="c-icon">✉️</span> Email Us
+            </a>
+            <a class="c-btn phone" href="tel:+2347036504467">
+              <span class="c-icon">📞</span> +234 703 650 4467
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEWSLETTER -->
+      <div class="nl">
+        <div class="rv">
+          <h2>Join the Noor Family</h2>
+          <p>
+            Get 15% off your first order + exclusive drops, styling guides &
+            community updates
+          </p>
+          <div class="nl-form">
+            <input
+              class="nl-inp"
+              type="email"
+              placeholder="Your email address..."
+              id="nlE"
+            />
+            <button class="nl-btn" onclick="doNL()">
+              Subscribe & Save 15%
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /home -->
+
+    <!-- ═══════════════ SHOP ═══════════════ -->
+    <div class="pg" id="pg-shop">
+      <div class="rv">
+        <div class="sec-eyebrow" style="color: var(--gold)">All Products</div>
+        <h1 class="sec-h2">The Full <em>Collection</em></h1>
+      </div>
+      <div class="filter-bar rv">
+        <button class="f-btn on" onclick="filterShop(this, 'all')">
+          All Styles
+        </button>
+        <button class="f-btn" onclick="filterShop(this, 'silk')">
+          Silk Series
+        </button>
+        <button class="f-btn" onclick="filterShop(this, 'jersey')">
+          Jersey
+        </button>
+        <button class="f-btn" onclick="filterShop(this, 'chiffon')">
+          Chiffon
+        </button>
+        <button class="f-btn" onclick="filterShop(this, 'printed')">
+          Printed
+        </button>
+        <button class="f-btn" onclick="filterShop(this, 'luxury')">
+          Luxury
+        </button>
+        <button class="f-btn" onclick="filterShop(this, 'occasion')">
+          Occasion
+        </button>
+      </div>
+      <div class="shop-meta">
+        <span>Showing <b id="shopCnt">24</b> products</span
+        ><span
+          >Need help?
+          <a
+            href="https://wa.me/2347036504467"
+            target="_blank"
+            style="color: #25d366; text-decoration: none; cursor: none"
+            >💬 WhatsApp us</a
+          ></span
+        >
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+
+    <!-- ═══════════════ CART ═══════════════ -->
+    <div class="pg" id="pg-cart">
+      <div class="rv">
+        <div class="sec-eyebrow" style="color: var(--gold)">
+          Your Selections
+        </div>
+        <h1 class="sec-h2">Your <em>Cart</em></h1>
+      </div>
+      <div class="cart-layout">
+        <div id="cartList"></div>
+        <div class="cart-sum">
+          <div class="sum-title">Order Summary</div>
+          <div class="sum-row">
+            <span>Subtotal</span><span id="cSub">₦0</span>
+          </div>
+          <div class="sum-row">
+            <span>Shipping</span><span style="color: #7effbb">FREE 🎁</span>
+          </div>
+          <div class="sum-row">
+            <span>Discount</span
+            ><span id="cDisc" style="color: #ff9abd">-₦0</span>
+          </div>
+          <div class="sum-row tot">
+            <span>Total</span><span id="cTot">₦0</span>
+          </div>
+          <div class="promo-row">
+            <input class="pr-inp" placeholder="Promo code..." id="promoI" />
+            <button class="pr-btn" onclick="applyPromo()">Apply</button>
+          </div>
+          <button class="checkout-btn" onclick="go('pay')">
+            Proceed to Checkout →
+          </button>
+          <div class="ssl-note">🔒 256-bit SSL · Secure checkout</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ PAYMENT ═══════════════ -->
+    <div class="pg" id="pg-pay">
+      <div class="rv">
+        <div class="sec-eyebrow" style="color: var(--teal)">
+          Secure Checkout
+        </div>
+        <h1 class="sec-h2">Complete Your <em>Order</em></h1>
+      </div>
+      <div class="pay-layout">
+        <div>
+          <!-- Step 1: Shipping -->
+          <div class="pay-block rv">
+            <div class="pb-title">
+              <div class="pb-num">1</div>
+              Shipping Information
+            </div>
+            <div class="form-grid">
+              <div class="fg">
+                <label class="fl">First Name</label
+                ><input class="fi" placeholder="Aisha" />
+              </div>
+              <div class="fg">
+                <label class="fl">Last Name</label
+                ><input class="fi" placeholder="Muhammad" />
+              </div>
+              <div class="fg form-full">
+                <label class="fl">Email Address</label
+                ><input
+                  class="fi"
+                  type="email"
+                  id="payEmail"
+                  placeholder="sister@example.com"
+                />
+              </div>
+              <div class="fg form-full">
+                <label class="fl">Phone / WhatsApp</label
+                ><input
+                  class="fi"
+                  id="payPhone"
+                  placeholder="+234 800 000 0000"
+                />
+              </div>
+              <div class="fg form-full">
+                <label class="fl">Delivery Address</label
+                ><input
+                  class="fi"
+                  placeholder="House number, Street name, Area"
+                />
+              </div>
+              <div class="fg">
+                <label class="fl">City</label
+                ><input class="fi" placeholder="Lagos" />
+              </div>
+              <div class="fg">
+                <label class="fl">State / Country</label
+                ><input class="fi" placeholder="Nigeria" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Payment -->
+          <div class="pay-block rv">
+            <div class="pb-title">
+              <div class="pb-num">2</div>
+              Payment Method
+            </div>
+            <div class="pay-methods">
+              <div class="pm on" onclick="selPay(this, 'opay')">
+                📱 OPay Transfer
+              </div>
+              <div class="pm" onclick="selPay(this, 'bank')">
+                🏦 Bank Transfer
+              </div>
+              <div class="pm" onclick="selPay(this, 'paystack')">
+                🅿️ Paystack
+              </div>
+              <div class="pm" onclick="selPay(this, 'flw')">💚 Flutterwave</div>
+            </div>
+
+            <!-- OPay Box -->
+            <div class="opay-box" id="opayBox">
+              <div class="opay-title">
+                🟢 OPay Transfer Details — Send payment to:
+              </div>
+              <div class="opay-row">
+                <span class="opay-lbl">Bank</span
+                ><span class="opay-val">OPay (9 Payment Service Bank)</span>
+              </div>
+              <div class="opay-row">
+                <span class="opay-lbl">Account Name</span
+                ><span class="opay-val highlight"
+                  >Hamzah Omogbolahan Abdurrazaq</span
+                >
+              </div>
+              <div class="opay-row">
+                <span class="opay-lbl">Account Number</span
+                ><span class="opay-val highlight" id="acctNum">8136XXXXXX</span
+                ><button class="copy-btn" onclick="copyAcct()">Copy</button>
+              </div>
+              <div class="opay-row">
+                <span class="opay-lbl">Amount to Send</span
+                ><span class="opay-val highlight" id="amtToPay">₦0.00</span>
+              </div>
+              <div class="opay-row">
+                <span class="opay-lbl">Reference</span
+                ><span class="opay-val" id="payRef">NOOR-000000</span
+                ><button class="copy-btn" onclick="copyRef()">Copy</button>
+              </div>
+            </div>
+
+            <!-- Upload Receipt -->
+            <div style="margin-bottom: 1rem">
+              <div
+                style="
+                  font-size: 0.72rem;
+                  letter-spacing: 0.12em;
+                  text-transform: uppercase;
+                  color: rgba(255, 255, 255, 0.35);
+                  margin-bottom: 0.8rem;
+                "
+              >
+                Upload Payment Receipt / Screenshot
+              </div>
+              <div
+                class="upload-area"
+                id="uploadArea"
+                onclick="document.getElementById('fileInput').click()"
+                ondragover="dragOver(event)"
+                ondragleave="dragLeave(event)"
+                ondrop="dropFile(event)"
+              >
+                <span class="upload-ico">📷</span>
+                <div class="upload-txt">
+                  Click or drag & drop your receipt here<br /><b
+                    >PNG, JPG, PDF accepted</b
+                  >
+                </div>
+                <div class="upload-hint">Max file size: 10MB</div>
+              </div>
+              <div class="upload-preview" id="uploadPrev">
+                <img id="prevImg" src="" alt="Receipt Preview" />
+                <div class="up-name" id="prevName"></div>
+              </div>
+              <input
+                type="file"
+                id="fileInput"
+                accept="image/*,.pdf"
+                onchange="handleFile(this)"
+              />
+            </div>
+
+            <button class="pay-btn" id="payBtn" onclick="confirmPay()">
+              ✅ I've Sent Payment — Confirm Order
+            </button>
+            <div class="pay-note">
+              ⚠️ Your order will only be processed
+              <b>after we verify your payment</b> on OPay.<br />
+              You'll receive a WhatsApp confirmation within 30 minutes of
+              sending.<br />
+              Questions?
+              <a
+                href="https://wa.me/2347036504467"
+                target="_blank"
+                style="color: #25d366; cursor: none"
+                >WhatsApp us directly</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Summary -->
+        <div class="pay-sum rv">
+          <div class="sum-title" style="font-size: 1.1rem; margin-bottom: 1rem">
+            Order Summary
+          </div>
+          <div class="ps-items" id="payItemsList"></div>
+          <div class="ps-rows">
+            <div class="ps-row">
+              <span>Subtotal</span><span id="paySub">₦0</span>
+            </div>
+            <div class="ps-row">
+              <span>Shipping</span><span style="color: #7effbb">FREE</span>
+            </div>
+            <div class="ps-row tot">
+              <span>Total</span><span id="payTot">₦0</span>
+            </div>
+          </div>
+          <a
+            href="https://wa.me/2347036504467?text=Assalamu%20Alaykum!%20I%20need%20help%20with%20my%20NOOR%20Atelier%20order."
+            target="_blank"
+            class="wa-help"
+          >
+            <span class="wa-ico">📲</span>
+            <div class="wa-txt">
+              <b>Need help with your order?</b>Chat with us on WhatsApp — we
+              reply fast!
+            </div>
+          </a>
+          <div
+            style="
+              margin-top: 1rem;
+              padding: 1rem;
+              border-radius: 8px;
+              background: rgba(201, 169, 110, 0.05);
+              border: 1px solid rgba(201, 169, 110, 0.1);
+              font-size: 0.72rem;
+              color: rgba(255, 255, 255, 0.3);
+              line-height: 1.7;
+            "
+          >
+            🌸 Beautifully packaged &amp; delivered in 3–7 days.<br />
+            🔒 All transactions are private and secure.<br />
+            ↩️ Free returns within 30 days.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ ABOUT ═══════════════ -->
+    <div class="pg" id="pg-about">
+      <div class="about-hero-layout">
+        <div class="about-img-frame rv-l">
+          <img
+            class="about-big-img"
+            src="https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=800&q=80"
+            alt="About NOOR"
+          />
+          <div class="about-img-overlay"></div>
+          <div class="about-img-label">
+            Every thread carries an intention of beauty and devotion
+          </div>
+        </div>
+        <div>
+          <div class="sec-eyebrow rv" style="color: var(--c2)">Our Story</div>
+          <h1 class="sec-h2 rv">
+            Born from <em>Faith</em><br />Built on <em>Grace</em>
+          </h1>
+          <p
+            style="
+              font-size: 0.9rem;
+              font-weight: 200;
+              color: rgba(255, 255, 255, 0.45);
+              line-height: 1.9;
+              margin-bottom: 1rem;
+            "
+            class="rv"
+          >
+            NOOR Collection was founded in 2016 by Muslim women who believed
+            that modest fashion deserved the same luxury, attention to detail,
+            and artistic beauty as any world-class atelier.
+          </p>
+          <p
+            style="
+              font-size: 0.9rem;
+              font-weight: 200;
+              color: rgba(255, 255, 255, 0.45);
+              line-height: 1.9;
+              margin-bottom: 1rem;
+            "
+            class="rv"
+          >
+            Every hijab we create is a collaboration between master weavers,
+            traditional artisans, and modern designers — united by one
+            intention: to help Muslim women express their faith beautifully.
+          </p>
+          <p
+            style="
+              font-size: 0.9rem;
+              font-weight: 200;
+              color: rgba(255, 255, 255, 0.45);
+              line-height: 1.9;
+            "
+            class="rv"
+          >
+            The name <em style="color: var(--gold)">"Noor" (نور)</em> means
+            light — because when a woman wears her hijab with confidence and
+            joy, she radiates a divine light the whole world can see.
+          </p>
+          <div class="about-stats-row rv">
+            <div>
+              <div class="a-stat-num">15K+</div>
+              <div class="a-stat-lbl">Happy Sisters</div>
+            </div>
+            <div>
+              <div
+                class="a-stat-num"
+                style="
+                  background: linear-gradient(135deg, var(--c2), var(--c4));
+                  -webkit-background-clip: text;
+                  -webkit-text-fill-color: transparent;
+                  background-clip: text;
+                "
+              >
+                200+
+              </div>
+              <div class="a-stat-lbl">Unique Styles</div>
+            </div>
+            <div>
+              <div
+                class="a-stat-num"
+                style="
+                  background: linear-gradient(135deg, var(--teal), var(--c4));
+                  -webkit-background-clip: text;
+                  -webkit-text-fill-color: transparent;
+                  background-clip: text;
+                "
+              >
+                40+
+              </div>
+              <div class="a-stat-lbl">Countries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="values-grid">
+        <div class="val-card rv">
+          <span class="val-ico">🕌</span>
+          <div class="val-title">Faith-Centered</div>
+          <p class="val-desc">
+            Every design starts with the intention of making modesty beautiful.
+            Covering is an act of worship.
+          </p>
+        </div>
+        <div class="val-card rv">
+          <span class="val-ico">🌿</span>
+          <div class="val-title">Ethical Craft</div>
+          <p class="val-desc">
+            We partner with fair-trade artisans worldwide. Every thread is woven
+            with dignity and care.
+          </p>
+        </div>
+        <div class="val-card rv">
+          <span class="val-ico">👑</span>
+          <div class="val-title">Luxury Quality</div>
+          <p class="val-desc">
+            Premium silk, hand-finished edges, meticulous QC — because you
+            deserve absolutely the finest.
+          </p>
+        </div>
+      </div>
+      <!-- Contact in about too -->
+      <div style="margin-top: 4rem; text-align: center" class="rv">
+        <h2 class="sec-h2" style="text-align: center; margin-bottom: 0.5rem">
+          Get in <em>Touch</em>
+        </h2>
+        <p
+          style="
+            font-size: 0.85rem;
+            font-weight: 200;
+            color: rgba(255, 255, 255, 0.35);
+            margin-bottom: 2rem;
+          "
+        >
+          We'd love to hear from you, sister.
+        </p>
+        <div class="contact-btns">
+          <a
+            class="c-btn wa"
+            href="https://wa.me/2347036504467?text=Assalamu%20Alaykum!%20I%20have%20an%20enquiry%20about%20NOOR%20Atelier."
+            target="_blank"
+            ><span class="c-icon">📲</span>WhatsApp: +234 703 650 4467</a
+          >
+          <a
+            class="c-btn mail"
+            href="mailto:abdurrazaqhamzah100@gmail.com?subject=NOOR%20Atelier%20Enquiry"
+            ><span class="c-icon">✉️</span>abdurrazaqhamzah100@gmail.com</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="ft-grid">
+        <div>
+          <div class="ft-logo">NOOR</div>
+          <div class="ft-arabic">نور الإيمان</div>
+          <div class="ft-desc">
+            The world's most luxurious hijab atelier. Crafted for the faithful,
+            the graceful, the radiant Muslim woman — wherever she is.
+          </div>
+          <div class="ft-social">
+            <a
+              href="https://wa.me/2347036504467"
+              target="_blank"
+              class="ft-soc"
+              title="WhatsApp"
+              >📲</a
+            >
+            <a
+              href="mailto:abdurrazaqhamzah100@gmail.com"
+              class="ft-soc"
+              title="Email"
+              >✉️</a
+            >
+            <a href="#" class="ft-soc">📷</a>
+            <a href="#" class="ft-soc">▶</a>
+          </div>
+        </div>
+        <div>
+          <div class="ft-col-h">Collections</div>
+          <ul class="ft-links">
+            <li><a onclick="go('shop')">Silk Series</a></li>
+            <li><a onclick="go('shop')">Jersey Collection</a></li>
+            <li><a onclick="go('shop')">Chiffon Luxury</a></li>
+            <li><a onclick="go('shop')">Printed Designs</a></li>
+            <li><a onclick="go('shop')">Occasion Wear</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ft-col-h">Company</div>
+          <ul class="ft-links">
+            <li><a onclick="go('about')">Our Story</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Wholesale</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ft-col-h">Contact Us</div>
+          <ul class="ft-links">
+            <li>
+              <a href="https://wa.me/2347036504467" target="_blank"
+                >💬 WhatsApp Us</a
+              >
+            </li>
+            <li>
+              <a href="mailto:abdurrazaqhamzah100@gmail.com">✉️ Email Us</a>
+            </li>
+            <li><a href="tel:+2347036504467">📞 +234 703 650 4467</a></li>
+            <li><a onclick="go('shop')">Track Order</a></li>
+            <li><a href="#">Sizing Guide</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <div class="ft-copy">
+          © 2025 NOOR Atelier. All rights reserved. Made with 💛 for Muslim
+          women worldwide.
+        </div>
+        <div class="ft-badges">
+          <span class="ft-badge">🔒 SSL</span
+          ><span class="ft-badge">🌿 Ethical</span
+          ><span class="ft-badge">✈️ Worldwide</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* ═══ CURSOR ═══ */
+      const dot = document.getElementById("cur-dot"),
+        ring = document.getElementById("cur-ring");
+      let mx = 0,
+        my = 0,
+        rx = 0,
+        ry = 0;
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.left = mx + "px";
+        dot.style.top = my + "px";
+      });
+      (function raf() {
+        rx += (mx - rx) * 0.1;
+        ry += (my - ry) * 0.1;
+        ring.style.left = rx + "px";
+        ring.style.top = ry + "px";
+        requestAnimationFrame(raf);
+      })();
+      document
+        .querySelectorAll(
+          "a,button,.feat-card,.s-card,.sh-card,.style-card,.t-card",
+        )
+        .forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            dot.style.transform = "translate(-50%,-50%) scale(2.5)";
+            dot.style.background = "var(--gold2)";
+            ring.style.width = "52px";
+            ring.style.height = "52px";
+            ring.style.borderColor = "rgba(201,169,110,.7)";
+          });
+          el.addEventListener("mouseleave", () => {
+            dot.style.transform = "translate(-50%,-50%) scale(1)";
+            dot.style.background = "var(--gold)";
+            ring.style.width = "38px";
+            ring.style.height = "38px";
+            ring.style.borderColor = "rgba(201,169,110,.5)";
+          });
+        });
+
+      /* ═══ LOADER ═══ */
+      setTimeout(
+        () => document.getElementById("loader").classList.add("out"),
+        2800,
+      );
+
+      /* ═══ BG CANVAS ═══ */
+      const cv = document.getElementById("bgCv"),
+        cx = cv.getContext("2d");
+      let W, H;
+      function rsz() {
+        W = cv.width = window.innerWidth;
+        H = cv.height = window.innerHeight;
+      }
+      rsz();
+      window.addEventListener("resize", rsz);
+      const aO = [
+        {
+          x: W * 0.1,
+          y: H * 0.3,
+          vx: 0.25,
+          vy: 0.15,
+          r: 280,
+          c: "rgba(201,169,110,",
+        },
+        {
+          x: W * 0.8,
+          y: H * 0.2,
+          vx: -0.2,
+          vy: 0.2,
+          r: 240,
+          c: "rgba(196,75,255,",
+        },
+        {
+          x: W * 0.5,
+          y: H * 0.7,
+          vx: 0.15,
+          vy: -0.25,
+          r: 260,
+          c: "rgba(0,212,255,",
+        },
+        {
+          x: W * 0.2,
+          y: H * 0.8,
+          vx: 0.2,
+          vy: -0.15,
+          r: 220,
+          c: "rgba(255,107,157,",
+        },
+        {
+          x: W * 0.9,
+          y: H * 0.6,
+          vx: -0.25,
+          vy: 0.18,
+          r: 200,
+          c: "rgba(0,255,179,",
+        },
+      ];
+      function drawBg() {
+        cx.clearRect(0, 0, W, H);
+        aO.forEach((o) => {
+          o.x += o.vx;
+          o.y += o.vy;
+          if (o.x < -o.r) o.x = W + o.r;
+          if (o.x > W + o.r) o.x = -o.r;
+          if (o.y < -o.r) o.y = H + o.r;
+          if (o.y > H + o.r) o.y = -o.r;
+          const g = cx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r);
+          g.addColorStop(0, o.c + "0.06)");
+          g.addColorStop(1, o.c + "0)");
+          cx.fillStyle = g;
+          cx.fillRect(0, 0, W, H);
+        });
+        requestAnimationFrame(drawBg);
+      }
+      drawBg();
+
+      /* ═══ NAV SCROLL ═══ */
+      window.addEventListener("scroll", () =>
+        document
+          .getElementById("nav")
+          .classList.toggle("scrolled", window.scrollY > 60),
+      );
+
+      /* ═══ NAVIGATION ═══ */
+      const PGS = ["home", "shop", "about", "cart", "pay"];
+      function go(id) {
+        const w = document.getElementById("wipe");
+        w.className = "wipe-in";
+        setTimeout(() => {
+          PGS.forEach((p) => {
+            const el = document.getElementById("pg-" + p);
+            if (el) el.classList.remove("active");
+          });
+          document.getElementById("pg-" + id).classList.add("active");
+          window.scrollTo(0, 0);
+          if (id === "cart") renderCart();
+          if (id === "pay") {
+            renderPaySum();
+            populatePayRef();
+          }
+          if (id === "shop") renderShop();
+          setTimeout(() => observeRv(), 80);
+          setTimeout(() => {
+            w.className = "wipe-out";
+            setTimeout(() => (w.className = ""), 500);
+          }, 50);
+        }, 400);
+      }
+
+      /* ═══ MOBILE MENU ═══ */
+      function openMob() {
+        document.getElementById("mobMenu").classList.add("open");
+        document.getElementById("mobOv").classList.add("open");
+      }
+      function closeMob() {
+        document.getElementById("mobMenu").classList.remove("open");
+        document.getElementById("mobOv").classList.remove("open");
+      }
+
+      /* ═══ SERIES TABS ═══ */
+      function switchS(id, btn) {
+        document
+          .querySelectorAll(".s-tab")
+          .forEach((t) => t.classList.remove("on"));
+        btn.classList.add("on");
+        document
+          .querySelectorAll(".s-content")
+          .forEach((c) => c.classList.remove("on"));
+        document.getElementById("s-" + id).classList.add("on");
+      }
+
+      /* ═══ CART STATE ═══ */
+      let cart = [];
+      let discPct = 0;
+
+      function addCart(name, priceStr, img) {
+        const price = parseInt(priceStr.replace(/[^\d]/g, ""));
+        const ex = cart.find((i) => i.name === name);
+        if (ex) {
+          ex.qty++;
+        } else {
+          cart.push({ name, price, img, qty: 1 });
+        }
+        updateBadge();
+        toast("✨", "Added to Cart!", name);
+      }
+
+      function updateBadge() {
+        document.getElementById("cartBadge").textContent = cart.reduce(
+          (s, i) => s + i.qty,
+          0,
+        );
+      }
+
+      function renderCart() {
+        const el = document.getElementById("cartList");
+        if (!cart.length) {
+          el.innerHTML = `<div class="cart-empty-box"><span class="c-empty-ico">🛍️</span><div class="c-empty-h">Your cart is empty</div><div class="c-empty-p">Discover beautiful hijabs from our collection.</div><button class="btn-glow gold" onclick="go('shop')" style="cursor:none;display:inline-flex;padding:.8rem 2rem;font-family:Cinzel,serif;font-size:.7rem;font-weight:700;letter-spacing:.2em;border:none">Explore Collection</button></div>`;
+          updTotals();
+          return;
+        }
+        el.innerHTML = cart
+          .map(
+            (it, i) => `
+  <div class="c-item">
+    <img class="c-thumb" src="${it.img || "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=180&q=60"}" alt="${it.name}" onerror="this.src='https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=180&q=60'"/>
+    <div>
+      <div class="c-iname">${it.name}</div>
+      <div class="c-ivar">Premium Quality · Free Shipping</div>
+      <div class="c-iprice">₦${(it.price * it.qty).toLocaleString()}</div>
+      <div class="c-qty">
+        <button class="q-btn" onclick="chgQty(${i},-1)">−</button>
+        <span class="q-val">${it.qty}</span>
+        <button class="q-btn" onclick="chgQty(${i},1)">+</button>
+      </div>
+    </div>
+    <button class="c-remove" onclick="rmItem(${i})">🗑</button>
+  </div>`,
+          )
+          .join("");
+        updTotals();
+      }
+
+      function chgQty(i, d) {
+        cart[i].qty += d;
+        if (cart[i].qty <= 0) cart.splice(i, 1);
+        updateBadge();
+        renderCart();
+      }
+      function rmItem(i) {
+        cart.splice(i, 1);
+        updateBadge();
+        renderCart();
+        toast("🗑", "Removed", "Item removed from cart");
+      }
+      function updTotals() {
+        const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        const disc = Math.floor((sub * discPct) / 100);
+        document.getElementById("cSub").textContent =
+          "₦" + sub.toLocaleString();
+        document.getElementById("cDisc").textContent =
+          "-₦" + disc.toLocaleString();
+        document.getElementById("cTot").textContent =
+          "₦" + (sub - disc).toLocaleString();
+      }
+      function applyPromo() {
+        const c = document.getElementById("promoI").value.toUpperCase();
+        if (c === "NOOR15") {
+          discPct = 15;
+          updTotals();
+          toast("🎁", "15% Off!", "Promo code applied");
+        } else if (c === "SISTER10") {
+          discPct = 10;
+          updTotals();
+          toast("🌸", "10% Off!", "Promo code applied");
+        } else toast("❌", "Invalid Code", "Try NOOR15 or SISTER10");
+      }
+
+      /* ═══ PAYMENT ═══ */
+      let payRef = "";
+      function populatePayRef() {
+        const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        payRef = "NOOR-" + Date.now().toString().slice(-6);
+        document.getElementById("payRef").textContent = payRef;
+        document.getElementById("amtToPay").textContent =
+          "₦" + sub.toLocaleString() + ".00";
+        // Show actual account number — replace 8136XXXXXX with real OPay number
+        document.getElementById("acctNum").textContent = "8136504467";
+      }
+      function renderPaySum() {
+        const el = document.getElementById("payItemsList");
+        const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        if (!cart.length) {
+          el.innerHTML =
+            '<div style="color:rgba(255,255,255,.25);font-size:.8rem;padding:1rem 0">No items in cart</div>';
+          return;
+        }
+        el.innerHTML = cart
+          .map(
+            (it) => `
+  <div class="ps-item">
+    <img class="ps-thumb" src="${it.img || "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=100&q=60"}" alt="${it.name}" onerror="this.src='https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=100&q=60'"/>
+    <div class="ps-info"><div class="ps-iname">${it.name} ×${it.qty}</div><div class="ps-ivar">Free Shipping</div></div>
+    <div class="ps-iprice">₦${(it.price * it.qty).toLocaleString()}</div>
+  </div>`,
+          )
+          .join("");
+        document.getElementById("paySub").textContent =
+          "₦" + sub.toLocaleString();
+        document.getElementById("payTot").textContent =
+          "₦" + sub.toLocaleString();
+      }
+
+      let payMethod = "opay";
+      function selPay(el, method) {
+        document
+          .querySelectorAll(".pm")
+          .forEach((m) => m.classList.remove("on"));
+        el.classList.add("on");
+        payMethod = method;
+        document.getElementById("opayBox").style.display =
+          method === "opay" ? "block" : "none";
+      }
+
+      function copyAcct() {
+        navigator.clipboard
+          .writeText("8136504467")
+          .then(() => toast("📋", "Copied!", "Account number copied"));
+      }
+      function copyRef() {
+        navigator.clipboard
+          .writeText(payRef)
+          .then(() => toast("📋", "Copied!", "Payment reference copied"));
+      }
+
+      /* File upload */
+      let receiptFile = null;
+      function handleFile(inp) {
+        if (!inp.files[0]) return;
+        receiptFile = inp.files[0];
+        showPreview(receiptFile);
+        document.getElementById("payBtn").classList.add("ready");
+      }
+      function dragOver(e) {
+        e.preventDefault();
+        document.getElementById("uploadArea").classList.add("drag");
+      }
+      function dragLeave(e) {
+        document.getElementById("uploadArea").classList.remove("drag");
+      }
+      function dropFile(e) {
+        e.preventDefault();
+        document.getElementById("uploadArea").classList.remove("drag");
+        const file = e.dataTransfer.files[0];
+        if (file) {
+          receiptFile = file;
+          showPreview(file);
+          document.getElementById("payBtn").classList.add("ready");
+        }
+      }
+      function showPreview(file) {
+        const prev = document.getElementById("uploadPrev");
+        document.getElementById("prevName").textContent =
+          file.name + " (" + Math.round(file.size / 1024) + "KB)";
+        if (file.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            document.getElementById("prevImg").src = e.target.result;
+            prev.style.display = "block";
+          };
+          reader.readAsDataURL(file);
+        } else {
+          prev.style.display = "block";
+          document.getElementById("prevImg").style.display = "none";
+        }
+      }
+
+      function confirmPay() {
+        if (!receiptFile) {
+          toast(
+            "⚠️",
+            "Upload Receipt",
+            "Please upload your payment screenshot first",
+          );
+          return;
+        }
+        const email = document.getElementById("payEmail").value;
+        const phone = document.getElementById("payPhone").value;
+        const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+        // Open WhatsApp with order confirmation
+        const waMsg = encodeURIComponent(
+          `Assalamu Alaykum! 🌙\n\nI just made a payment on NOOR Atelier.\n\n📋 Order Ref: ${payRef}\n💰 Amount: ₦${sub.toLocaleString()}\n📧 Email: ${email || "Not provided"}\n📞 Phone: ${phone || "Not provided"}\n\nI have attached my payment receipt. Please confirm my order. JazakAllahu Khayran!`,
+        );
+        window.open("https://wa.me/2347036504467?text=" + waMsg, "_blank");
+        // Show success modal
+        setTimeout(
+          () => document.getElementById("successModal").classList.add("show"),
+          600,
+        );
+        cart = [];
+        updateBadge();
+      }
+
+      function closeSuccess() {
+        document.getElementById("successModal").classList.remove("show");
+        go("home");
+      }
+
+      /* ═══ WISHLIST ═══ */
+      function toggleWish(el) {
+        el.classList.toggle("on");
+        el.textContent = el.classList.contains("on") ? "❤️" : "🤍";
+        if (el.classList.contains("on"))
+          toast("❤️", "Wishlisted!", "Saved to your wishlist");
+      }
+
+      /* ═══ SHOP PRODUCTS ═══ */
+      const PRODS = [
+        {
+          n: "Al-Noor Silk Hijab",
+          cat: "silk",
+          p: "₦12,500",
+          img: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75",
+          isNew: true,
+        },
+        {
+          n: "Hajar Jersey Rose",
+          cat: "jersey",
+          p: "₦7,200",
+          img: "https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=500&q=75",
+          isNew: true,
+        },
+        {
+          n: "Maryam Chiffon",
+          cat: "chiffon",
+          p: "₦9,800",
+          img: "https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=500&q=75",
+        },
+        {
+          n: "Zainab Printed Wrap",
+          cat: "printed",
+          p: "₦8,500",
+          img: "https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=500&q=75",
+        },
+        {
+          n: "Khadijah Luxury Silk",
+          cat: "luxury",
+          p: "₦18,000",
+          img: "https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=500&q=75",
+        },
+        {
+          n: "Fatimah Occasion",
+          cat: "occasion",
+          p: "₦14,000",
+          img: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75&sat=50",
+          isNew: true,
+        },
+        {
+          n: "Amira Turban Wrap",
+          cat: "jersey",
+          p: "₦6,500",
+          img: "https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=500&q=75&br=1.1",
+        },
+        {
+          n: "Rania Pashmina",
+          cat: "luxury",
+          p: "₦22,000",
+          img: "https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=500&q=75&v=2",
+        },
+        {
+          n: "Layla Chiffon",
+          cat: "chiffon",
+          p: "₦11,000",
+          img: "https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=500&q=75&v=2",
+        },
+        {
+          n: "Nadia Silk Wrap",
+          cat: "silk",
+          p: "₦15,500",
+          img: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75&v=3",
+        },
+        {
+          n: "Soraya Jersey",
+          cat: "jersey",
+          p: "₦8,000",
+          img: "https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=500&q=75&v=3",
+        },
+        {
+          n: "Yasmin Printed",
+          cat: "printed",
+          p: "₦9,200",
+          img: "https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=500&q=75&v=2",
+        },
+        {
+          n: "Hana Square Scarf",
+          cat: "printed",
+          p: "₦7,800",
+          img: "https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=500&q=75&v=3",
+        },
+        {
+          n: "Dina Occasion Wrap",
+          cat: "occasion",
+          p: "₦16,000",
+          img: "https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=500&q=75&v=3",
+        },
+        {
+          n: "Leila Velvet Hijab",
+          cat: "luxury",
+          p: "₦24,000",
+          img: "https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=500&q=75&v=3",
+        },
+        {
+          n: "Safa Jersey Wrap",
+          cat: "jersey",
+          p: "₦6,800",
+          img: "https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=500&q=75&v=4",
+        },
+        {
+          n: "Nour Al-Silk",
+          cat: "silk",
+          p: "₦13,500",
+          img: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75&v=4",
+        },
+        {
+          n: "Wafa Chiffon",
+          cat: "chiffon",
+          p: "₦10,500",
+          img: "https://images.unsplash.com/photo-1594054492-3eedf47cf39e?w=500&q=75&v=4",
+          isNew: true,
+        },
+        {
+          n: "Rima Printed Scarf",
+          cat: "printed",
+          p: "₦8,200",
+          img: "https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=500&q=75&v=4",
+        },
+        {
+          n: "Sama Occasion Silk",
+          cat: "occasion",
+          p: "₦15,500",
+          img: "https://images.unsplash.com/photo-1607748851687-ba9a10438621?w=500&q=75&v=4",
+        },
+        {
+          n: "Huda Luxury Velvet",
+          cat: "luxury",
+          p: "₦20,000",
+          img: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75&v=5",
+        },
+        {
+          n: "Nadia Square",
+          cat: "printed",
+          p: "₦7,500",
+          img: "https://images.unsplash.com/photo-1574687066213-e74a88fc3cba?w=500&q=75&v=5",
+        },
+        {
+          n: "Amal Jersey Wrap",
+          cat: "jersey",
+          p: "₦7,000",
+          img: "https://images.unsplash.com/photo-1617039480833-5b18bdf47226?w=500&q=75&v=5",
+        },
+        {
+          n: "Sabah Silk Hijab",
+          cat: "silk",
+          p: "₦14,000",
+          img: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75&v=6",
+        },
+      ];
+      let curFilter = "all";
+      function renderShop(f) {
+        if (f) curFilter = f;
+        const filtered =
+          curFilter === "all"
+            ? PRODS
+            : PRODS.filter((p) => p.cat === curFilter);
+        document.getElementById("shopCnt").textContent = filtered.length;
+        document.getElementById("shopGrid").innerHTML = filtered
+          .map(
+            (p) => `
+  <div class="sh-card">
+    <img class="sh-img" src="${p.img}" alt="${p.n}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1583623025817-d180a2221d0a?w=500&q=75'"/>
+    <div class="sh-ov"></div>
+    ${p.isNew ? '<div class="sh-new">New</div>' : ""}
+    <div class="sh-info">
+      <div class="sh-cat">${p.cat.charAt(0).toUpperCase() + p.cat.slice(1)}</div>
+      <div class="sh-name">${p.n}</div>
+      <div class="sh-price">From <b>${p.p}</b></div>
+    </div>
+    <div class="sh-acts">
+      <div class="sh-act" onclick="this.textContent=this.textContent==='🤍'?'❤️':'🤍'" title="Wishlist">🤍</div>
+      <div class="sh-act" onclick="addCart('${p.n}','${p.p}','${p.img}');this.textContent='✓';setTimeout(()=>this.textContent='🛍️',1200)" title="Add to Cart">🛍️</div>
+    </div>
+  </div>`,
+          )
+          .join("");
+      }
+      renderShop();
+
+      function filterShop(btn, f) {
+        document
+          .querySelectorAll(".f-btn")
+          .forEach((b) => b.classList.remove("on"));
+        btn.classList.add("on");
+        renderShop(f);
+      }
+
+      /* ═══ NEWSLETTER ═══ */
+      function doNL() {
+        const v = document.getElementById("nlE").value;
+        if (v.includes("@")) {
+          toast("🌸", "Subscribed!", "15% code sent to " + v);
+          document.getElementById("nlE").value = "";
+        } else toast("❌", "Invalid", "Please enter a valid email");
+      }
+
+      /* ═══ TOAST ═══ */
+      let tt;
+      function toast(icon, title, msg) {
+        clearTimeout(tt);
+        document.getElementById("tIco").textContent = icon;
+        document.getElementById("tTitle").textContent = title;
+        document.getElementById("tMsg").textContent = msg;
+        document.getElementById("toast").classList.add("show");
+        tt = setTimeout(
+          () => document.getElementById("toast").classList.remove("show"),
+          3200,
+        );
+      }
+
+      /* ═══ SCROLL REVEAL ═══ */
+      function observeRv() {
+        document.querySelectorAll(".rv,.rv-l,.rv-r").forEach((el) => {
+          if (el.classList.contains("vis")) return;
+          const io = new IntersectionObserver(
+            ([e]) => {
+              if (e.isIntersecting) {
+                e.target.classList.add("vis");
+                io.disconnect();
+              }
+            },
+            { threshold: 0.1 },
+          );
+          io.observe(el);
+        });
+      }
+      observeRv();
+      window.addEventListener("scroll", observeRv, { passive: true });
+    </script>
+  </body>
+</html>
